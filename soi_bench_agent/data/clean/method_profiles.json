@@ -2,10 +2,10 @@
   "embedding": {
     "BANKSY": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 10.51,
-      "average_rank": 9.722772,
-      "average_runtime_seconds": 194.021,
-      "average_score": 0.717787,
+      "average_peak_rss_gb": 10.508,
+      "average_rank": 11.60396,
+      "average_runtime_seconds": 193.15,
+      "average_score": 0.717187,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -13,14 +13,14 @@
       ],
       "method": "BANKSY",
       "task_type": "embedding",
-      "win_count": 0
+      "win_count": 2
     },
     "CellCharter": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 2.59,
-      "average_rank": 6.782178,
-      "average_runtime_seconds": 166.789,
-      "average_score": 0.773671,
+      "average_peak_rss_gb": 2.589,
+      "average_rank": 8.594059,
+      "average_runtime_seconds": 168.241,
+      "average_score": 0.759282,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -36,9 +36,9 @@
     "DeepST": {
       "appearance_count": 96,
       "average_peak_rss_gb": 10.667,
-      "average_rank": 7.010417,
-      "average_runtime_seconds": 241.967,
-      "average_score": 0.758245,
+      "average_rank": 8.822917,
+      "average_runtime_seconds": 237.294,
+      "average_score": 0.74521,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -49,14 +49,14 @@
       ],
       "method": "DeepST",
       "task_type": "embedding",
-      "win_count": 12
+      "win_count": 6
     },
     "GraphST": {
       "appearance_count": 99,
-      "average_peak_rss_gb": 15.214,
-      "average_rank": 11.89899,
-      "average_runtime_seconds": 95.606,
-      "average_score": 0.643962,
+      "average_peak_rss_gb": 15.23,
+      "average_rank": 13.808081,
+      "average_runtime_seconds": 95.562,
+      "average_score": 0.624687,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -67,29 +67,32 @@
       ],
       "method": "GraphST",
       "task_type": "embedding",
-      "win_count": 1
+      "win_count": 0
     },
     "INSPIRE": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 7.812,
-      "average_rank": 14.712871,
-      "average_runtime_seconds": 82.568,
-      "average_score": 0.531365,
+      "average_peak_rss_gb": 6.538,
+      "average_rank": 12.445545,
+      "average_runtime_seconds": 537.511,
+      "average_score": 0.63608,
       "deep_learning": true,
-      "gpu_models": [],
+      "gpu_models": [
+        "NVIDIA H200",
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
       "language": [
         "Python"
       ],
       "method": "INSPIRE",
       "task_type": "embedding",
-      "win_count": 0
+      "win_count": 3
     },
     "NicheCompass": {
       "appearance_count": 100,
       "average_peak_rss_gb": null,
-      "average_rank": 13.39,
+      "average_rank": 14.35,
       "average_runtime_seconds": null,
-      "average_score": 0.559361,
+      "average_score": 0.545755,
       "deep_learning": true,
       "gpu_models": [],
       "language": [
@@ -97,14 +100,14 @@
       ],
       "method": "NicheCompass",
       "task_type": "embedding",
-      "win_count": 5
+      "win_count": 4
     },
     "PRECAST": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 10.731,
-      "average_rank": 8.683168,
-      "average_runtime_seconds": 315.451,
-      "average_score": 0.705415,
+      "average_peak_rss_gb": 10.728,
+      "average_rank": 10.564356,
+      "average_runtime_seconds": 312.324,
+      "average_score": 0.684785,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -112,14 +115,14 @@
       ],
       "method": "PRECAST",
       "task_type": "embedding",
-      "win_count": 8
+      "win_count": 5
     },
     "SEDR": {
       "appearance_count": 100,
-      "average_peak_rss_gb": 4.433,
-      "average_rank": 12.11,
-      "average_runtime_seconds": 55.068,
-      "average_score": 0.612284,
+      "average_peak_rss_gb": 4.469,
+      "average_rank": 7.05,
+      "average_runtime_seconds": 59.557,
+      "average_score": 0.766205,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -134,10 +137,10 @@
     },
     "SPIRAL": {
       "appearance_count": 89,
-      "average_peak_rss_gb": 20.901,
-      "average_rank": 10.853933,
-      "average_runtime_seconds": 2151.787,
-      "average_score": 0.689587,
+      "average_peak_rss_gb": 21.122,
+      "average_rank": 9.955056,
+      "average_runtime_seconds": 2272.157,
+      "average_score": 0.733796,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -147,14 +150,14 @@
       ],
       "method": "SPIRAL",
       "task_type": "embedding",
-      "win_count": 2
+      "win_count": 3
     },
     "STADIA": {
       "appearance_count": 95,
-      "average_peak_rss_gb": 13.564,
-      "average_rank": 14.010526,
-      "average_runtime_seconds": 198.48,
-      "average_score": 0.574047,
+      "average_peak_rss_gb": 13.565,
+      "average_rank": 15.905263,
+      "average_runtime_seconds": 197.691,
+      "average_score": 0.559831,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -162,14 +165,14 @@
       ],
       "method": "STADIA",
       "task_type": "embedding",
-      "win_count": 2
+      "win_count": 3
     },
     "STAGATE": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 2.419,
-      "average_rank": 4.792079,
-      "average_runtime_seconds": 79.452,
-      "average_score": 0.826971,
+      "average_peak_rss_gb": 2.479,
+      "average_rank": 5.673267,
+      "average_runtime_seconds": 106.559,
+      "average_score": 0.812287,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -180,14 +183,14 @@
       ],
       "method": "STAGATE",
       "task_type": "embedding",
-      "win_count": 22
+      "win_count": 7
     },
     "STAMP": {
       "appearance_count": 101,
       "average_peak_rss_gb": 3.152,
-      "average_rank": 11.960396,
-      "average_runtime_seconds": 713.067,
-      "average_score": 0.640557,
+      "average_rank": 13.930693,
+      "average_runtime_seconds": 717.655,
+      "average_score": 0.620731,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -198,17 +201,18 @@
       ],
       "method": "STAMP",
       "task_type": "embedding",
-      "win_count": 0
+      "win_count": 1
     },
     "STAligner": {
-      "appearance_count": 98,
-      "average_peak_rss_gb": 9.764,
-      "average_rank": 15.755102,
-      "average_runtime_seconds": 251.546,
-      "average_score": 0.49591,
+      "appearance_count": 100,
+      "average_peak_rss_gb": 9.141,
+      "average_rank": 6.53,
+      "average_runtime_seconds": 148.779,
+      "average_score": 0.798261,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
+        "NVIDIA H200; NVIDIA RTX 5000 Ada Generation",
         "NVIDIA RTX 5000 Ada Generation"
       ],
       "language": [
@@ -220,10 +224,10 @@
     },
     "STG3Net": {
       "appearance_count": 100,
-      "average_peak_rss_gb": 9.855,
-      "average_rank": 10.7,
-      "average_runtime_seconds": 279.066,
-      "average_score": 0.670084,
+      "average_peak_rss_gb": 9.889,
+      "average_rank": 4.54,
+      "average_runtime_seconds": 288.166,
+      "average_score": 0.829379,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -234,14 +238,31 @@
       ],
       "method": "STG3Net",
       "task_type": "embedding",
-      "win_count": 4
+      "win_count": 34
+    },
+    "SWITCH": {
+      "appearance_count": 5,
+      "average_peak_rss_gb": 3.46,
+      "average_rank": 4.0,
+      "average_runtime_seconds": 384.52,
+      "average_score": 0.773766,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "SWITCH",
+      "task_type": "embedding",
+      "win_count": 1
     },
     "SpaDo": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 18.556,
-      "average_rank": 20.173469,
-      "average_runtime_seconds": 853.065,
-      "average_score": 0.126078,
+      "average_peak_rss_gb": 16.731,
+      "average_rank": 20.377551,
+      "average_runtime_seconds": 612.577,
+      "average_score": 0.111267,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -251,12 +272,29 @@
       "task_type": "embedding",
       "win_count": 1
     },
+    "SpaMosaic": {
+      "appearance_count": 5,
+      "average_peak_rss_gb": 3.52,
+      "average_rank": 5.2,
+      "average_runtime_seconds": 39.716,
+      "average_score": 0.713579,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "SpaMosaic",
+      "task_type": "embedding",
+      "win_count": 0
+    },
     "Tacos": {
       "appearance_count": 99,
-      "average_peak_rss_gb": 2.833,
-      "average_rank": 6.494949,
-      "average_runtime_seconds": 256.713,
-      "average_score": 0.802037,
+      "average_peak_rss_gb": 2.862,
+      "average_rank": 8.212121,
+      "average_runtime_seconds": 257.356,
+      "average_score": 0.784305,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -267,14 +305,14 @@
       ],
       "method": "Tacos",
       "task_type": "embedding",
-      "win_count": 6
+      "win_count": 5
     },
     "spCLUE": {
       "appearance_count": 101,
       "average_peak_rss_gb": 8.269,
-      "average_rank": 7.069307,
-      "average_runtime_seconds": 134.069,
-      "average_score": 0.780358,
+      "average_rank": 9.128713,
+      "average_runtime_seconds": 134.25,
+      "average_score": 0.76161,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -285,14 +323,14 @@
       ],
       "method": "spCLUE",
       "task_type": "embedding",
-      "win_count": 7
+      "win_count": 4
     },
     "spaVAE": {
       "appearance_count": 98,
       "average_peak_rss_gb": null,
-      "average_rank": 8.714286,
+      "average_rank": 10.744898,
       "average_runtime_seconds": null,
-      "average_score": 0.705078,
+      "average_score": 0.686064,
       "deep_learning": true,
       "gpu_models": [],
       "language": [
@@ -300,14 +338,14 @@
       ],
       "method": "spaVAE",
       "task_type": "embedding",
-      "win_count": 10
+      "win_count": 1
     },
     "spatiAlign": {
       "appearance_count": 97,
       "average_peak_rss_gb": 4.755,
-      "average_rank": 10.402062,
-      "average_runtime_seconds": 147.012,
-      "average_score": 0.691816,
+      "average_rank": 11.958763,
+      "average_runtime_seconds": 145.697,
+      "average_score": 0.676428,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -318,18 +356,19 @@
       ],
       "method": "spatiAlign",
       "task_type": "embedding",
-      "win_count": 5
+      "win_count": 7
     },
     "stClinic": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 8.196,
-      "average_rank": 13.673469,
-      "average_runtime_seconds": 603.86,
-      "average_score": 0.557117,
+      "average_peak_rss_gb": 8.197,
+      "average_rank": 14.571429,
+      "average_runtime_seconds": 605.101,
+      "average_score": 0.539639,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
-        "NVIDIA RTX 5000 Ada Generation"
+        "NVIDIA RTX 5000 Ada Generation",
+        "NVIDIA RTX 5000 Ada Generation; NVIDIA H200"
       ],
       "language": [
         "Python"
@@ -340,10 +379,10 @@
     },
     "stMSA": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 3.739,
-      "average_rank": 9.071429,
-      "average_runtime_seconds": 156.699,
-      "average_score": 0.728591,
+      "average_peak_rss_gb": 3.742,
+      "average_rank": 11.255102,
+      "average_runtime_seconds": 156.728,
+      "average_score": 0.707535,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -354,16 +393,16 @@
       ],
       "method": "stMSA",
       "task_type": "embedding",
-      "win_count": 2
+      "win_count": 0
     }
   },
   "mapping": {
     "CAST": {
       "appearance_count": 92,
-      "average_peak_rss_gb": 3.925,
-      "average_rank": 5.478261,
-      "average_runtime_seconds": 85.649,
-      "average_score": 0.744029,
+      "average_peak_rss_gb": 3.918,
+      "average_rank": 5.543478,
+      "average_runtime_seconds": 93.974,
+      "average_score": 0.734423,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -374,14 +413,14 @@
       ],
       "method": "CAST",
       "task_type": "mapping",
-      "win_count": 13
+      "win_count": 10
     },
     "GPSA": {
-      "appearance_count": 98,
-      "average_peak_rss_gb": 2.263,
-      "average_rank": 12.561224,
-      "average_runtime_seconds": 474.712,
-      "average_score": 0.422986,
+      "appearance_count": 99,
+      "average_peak_rss_gb": 2.254,
+      "average_rank": 12.89899,
+      "average_runtime_seconds": 459.315,
+      "average_score": 0.396663,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -396,25 +435,28 @@
     },
     "INSPIRE": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 7.812,
-      "average_rank": 9.366337,
-      "average_runtime_seconds": 82.568,
-      "average_score": 0.625332,
+      "average_peak_rss_gb": 6.538,
+      "average_rank": 7.316832,
+      "average_runtime_seconds": 537.511,
+      "average_score": 0.680168,
       "deep_learning": true,
-      "gpu_models": [],
+      "gpu_models": [
+        "NVIDIA H200",
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
       "language": [
         "Python"
       ],
       "method": "INSPIRE",
       "task_type": "mapping",
-      "win_count": 1
+      "win_count": 14
     },
     "PASTE": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 3.31,
-      "average_rank": 8.102041,
-      "average_runtime_seconds": 24.056,
-      "average_score": 0.662269,
+      "average_peak_rss_gb": 3.297,
+      "average_rank": 8.132653,
+      "average_runtime_seconds": 24.028,
+      "average_score": 0.639087,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -425,14 +467,14 @@
       ],
       "method": "PASTE",
       "task_type": "mapping",
-      "win_count": 4
+      "win_count": 1
     },
     "PASTE2": {
       "appearance_count": 94,
-      "average_peak_rss_gb": 3.485,
-      "average_rank": 6.06383,
-      "average_runtime_seconds": 195.995,
-      "average_score": 0.774644,
+      "average_peak_rss_gb": 3.498,
+      "average_rank": 6.180851,
+      "average_runtime_seconds": 156.821,
+      "average_score": 0.761789,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -440,14 +482,14 @@
       ],
       "method": "PASTE2",
       "task_type": "mapping",
-      "win_count": 4
+      "win_count": 7
     },
     "SANTO": {
       "appearance_count": 58,
       "average_peak_rss_gb": 4.152,
-      "average_rank": 13.293103,
-      "average_runtime_seconds": 32.949,
-      "average_score": 0.39462,
+      "average_rank": 13.344828,
+      "average_runtime_seconds": 33.201,
+      "average_score": 0.37353,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -463,9 +505,9 @@
     "SPACEL": {
       "appearance_count": 101,
       "average_peak_rss_gb": 1.284,
-      "average_rank": 5.356436,
-      "average_runtime_seconds": 399.956,
-      "average_score": 0.82152,
+      "average_rank": 5.148515,
+      "average_runtime_seconds": 398.306,
+      "average_score": 0.819565,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -473,14 +515,14 @@
       ],
       "method": "SPACEL",
       "task_type": "mapping",
-      "win_count": 20
+      "win_count": 26
     },
     "SPIRAL": {
-      "appearance_count": 84,
-      "average_peak_rss_gb": 20.453,
-      "average_rank": 8.428571,
-      "average_runtime_seconds": 2164.845,
-      "average_score": 0.747947,
+      "appearance_count": 82,
+      "average_peak_rss_gb": 20.606,
+      "average_rank": 8.634146,
+      "average_runtime_seconds": 2321.651,
+      "average_score": 0.740685,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -490,17 +532,18 @@
       ],
       "method": "SPIRAL",
       "task_type": "mapping",
-      "win_count": 7
+      "win_count": 4
     },
     "STAligner": {
-      "appearance_count": 94,
-      "average_peak_rss_gb": 9.991,
-      "average_rank": 11.212766,
-      "average_runtime_seconds": 253.888,
-      "average_score": 0.49744,
+      "appearance_count": 96,
+      "average_peak_rss_gb": 5.457,
+      "average_rank": 10.197917,
+      "average_runtime_seconds": 141.202,
+      "average_score": 0.569987,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
+        "NVIDIA H200; NVIDIA RTX 5000 Ada Generation",
         "NVIDIA RTX 5000 Ada Generation"
       ],
       "language": [
@@ -512,10 +555,10 @@
     },
     "STalign": {
       "appearance_count": 94,
-      "average_peak_rss_gb": 1.899,
-      "average_rank": 8.56383,
-      "average_runtime_seconds": 352.515,
-      "average_score": 0.604015,
+      "average_peak_rss_gb": 1.896,
+      "average_rank": 9.595745,
+      "average_runtime_seconds": 352.674,
+      "average_score": 0.577595,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -526,14 +569,14 @@
       ],
       "method": "STalign",
       "task_type": "mapping",
-      "win_count": 6
+      "win_count": 5
     },
     "STitch3D": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 3.285,
-      "average_rank": 8.643564,
-      "average_runtime_seconds": 37.628,
-      "average_score": 0.583733,
+      "average_peak_rss_gb": 3.287,
+      "average_rank": 9.19802,
+      "average_runtime_seconds": 37.597,
+      "average_score": 0.568266,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -541,14 +584,14 @@
       ],
       "method": "STitch3D",
       "task_type": "mapping",
-      "win_count": 3
+      "win_count": 2
     },
     "Spateo_NR": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 6.055,
-      "average_rank": 6.188119,
-      "average_runtime_seconds": 51.973,
-      "average_score": 0.794983,
+      "average_peak_rss_gb": 6.07,
+      "average_rank": 6.514851,
+      "average_runtime_seconds": 52.307,
+      "average_score": 0.781216,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -563,10 +606,10 @@
     },
     "Spateo_R": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 5.992,
-      "average_rank": 6.950495,
-      "average_runtime_seconds": 55.66,
-      "average_score": 0.765772,
+      "average_peak_rss_gb": 5.994,
+      "average_rank": 6.772277,
+      "average_runtime_seconds": 56.984,
+      "average_score": 0.756868,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -581,10 +624,10 @@
     },
     "moscot_NR": {
       "appearance_count": 94,
-      "average_peak_rss_gb": 2.684,
-      "average_rank": 10.765957,
-      "average_runtime_seconds": 38.333,
-      "average_score": 0.62683,
+      "average_peak_rss_gb": 2.68,
+      "average_rank": 11.202128,
+      "average_runtime_seconds": 38.988,
+      "average_score": 0.59425,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -595,14 +638,14 @@
       ],
       "method": "moscot_NR",
       "task_type": "mapping",
-      "win_count": 4
+      "win_count": 3
     },
     "moscot_R": {
       "appearance_count": 100,
-      "average_peak_rss_gb": 2.78,
-      "average_rank": 6.28,
-      "average_runtime_seconds": 37.686,
-      "average_score": 0.736409,
+      "average_peak_rss_gb": 2.779,
+      "average_rank": 6.75,
+      "average_runtime_seconds": 38.388,
+      "average_score": 0.72208,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -613,14 +656,14 @@
       ],
       "method": "moscot_R",
       "task_type": "mapping",
-      "win_count": 16
+      "win_count": 2
     },
     "scSLAT": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 9.258,
-      "average_rank": 8.306931,
-      "average_runtime_seconds": 69.897,
-      "average_score": 0.606388,
+      "average_peak_rss_gb": 9.252,
+      "average_rank": 8.336634,
+      "average_runtime_seconds": 70.352,
+      "average_score": 0.592977,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -631,14 +674,14 @@
       ],
       "method": "scSLAT",
       "task_type": "mapping",
-      "win_count": 2
+      "win_count": 4
     },
     "stMSA": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 3.739,
-      "average_rank": 11.714286,
-      "average_runtime_seconds": 156.699,
-      "average_score": 0.405492,
+      "average_peak_rss_gb": 3.742,
+      "average_rank": 11.632653,
+      "average_runtime_seconds": 156.728,
+      "average_score": 0.395012,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -649,16 +692,16 @@
       ],
       "method": "stMSA",
       "task_type": "mapping",
-      "win_count": 4
+      "win_count": 6
     }
   },
   "matching": {
     "PASTE": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 3.31,
-      "average_rank": 4.693878,
-      "average_runtime_seconds": 24.056,
-      "average_score": 0.516728,
+      "average_peak_rss_gb": 3.297,
+      "average_rank": 4.153061,
+      "average_runtime_seconds": 24.028,
+      "average_score": 0.580184,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -669,14 +712,14 @@
       ],
       "method": "PASTE",
       "task_type": "matching",
-      "win_count": 25
+      "win_count": 31
     },
     "PASTE2": {
       "appearance_count": 94,
-      "average_peak_rss_gb": 3.485,
-      "average_rank": 5.702128,
-      "average_runtime_seconds": 195.995,
-      "average_score": 0.431923,
+      "average_peak_rss_gb": 3.498,
+      "average_rank": 5.797872,
+      "average_runtime_seconds": 156.821,
+      "average_score": 0.503368,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -684,14 +727,14 @@
       ],
       "method": "PASTE2",
       "task_type": "matching",
-      "win_count": 0
+      "win_count": 2
     },
     "Spateo_NR": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 6.055,
-      "average_rank": 3.574257,
-      "average_runtime_seconds": 51.973,
-      "average_score": 0.599544,
+      "average_peak_rss_gb": 6.07,
+      "average_rank": 3.029703,
+      "average_runtime_seconds": 52.307,
+      "average_score": 0.769231,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -702,14 +745,14 @@
       ],
       "method": "Spateo_NR",
       "task_type": "matching",
-      "win_count": 6
+      "win_count": 18
     },
     "Spateo_R": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 5.992,
-      "average_rank": 4.435644,
-      "average_runtime_seconds": 55.66,
-      "average_score": 0.543918,
+      "average_peak_rss_gb": 5.994,
+      "average_rank": 3.009901,
+      "average_runtime_seconds": 56.984,
+      "average_score": 0.761889,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -720,14 +763,14 @@
       ],
       "method": "Spateo_R",
       "task_type": "matching",
-      "win_count": 10
+      "win_count": 28
     },
     "moscot_NR": {
       "appearance_count": 94,
-      "average_peak_rss_gb": 2.684,
-      "average_rank": 3.5,
-      "average_runtime_seconds": 38.333,
-      "average_score": 0.611211,
+      "average_peak_rss_gb": 2.68,
+      "average_rank": 4.234043,
+      "average_runtime_seconds": 38.988,
+      "average_score": 0.627837,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -738,14 +781,14 @@
       ],
       "method": "moscot_NR",
       "task_type": "matching",
-      "win_count": 9
+      "win_count": 3
     },
     "moscot_R": {
       "appearance_count": 100,
-      "average_peak_rss_gb": 2.78,
-      "average_rank": 5.2,
-      "average_runtime_seconds": 37.686,
-      "average_score": 0.48387,
+      "average_peak_rss_gb": 2.779,
+      "average_rank": 5.06,
+      "average_runtime_seconds": 38.388,
+      "average_score": 0.579806,
       "deep_learning": false,
       "gpu_models": [
         "NVIDIA H200",
@@ -756,14 +799,14 @@
       ],
       "method": "moscot_R",
       "task_type": "matching",
-      "win_count": 4
+      "win_count": 1
     },
     "scSLAT": {
       "appearance_count": 101,
-      "average_peak_rss_gb": 9.258,
-      "average_rank": 4.49505,
-      "average_runtime_seconds": 69.897,
-      "average_score": 0.547241,
+      "average_peak_rss_gb": 9.252,
+      "average_rank": 4.306931,
+      "average_runtime_seconds": 70.352,
+      "average_score": 0.544683,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -774,14 +817,14 @@
       ],
       "method": "scSLAT",
       "task_type": "matching",
-      "win_count": 19
+      "win_count": 16
     },
     "stMSA": {
       "appearance_count": 98,
-      "average_peak_rss_gb": 3.739,
-      "average_rank": 3.816327,
-      "average_runtime_seconds": 156.699,
-      "average_score": 0.561146,
+      "average_peak_rss_gb": 3.742,
+      "average_rank": 5.928571,
+      "average_runtime_seconds": 156.728,
+      "average_score": 0.465065,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA H200",
@@ -792,16 +835,16 @@
       ],
       "method": "stMSA",
       "task_type": "matching",
-      "win_count": 28
+      "win_count": 2
     }
   },
   "multiomics": {
     "COSMOS": {
       "appearance_count": 11,
-      "average_peak_rss_gb": 4.087,
-      "average_rank": 4.0,
-      "average_runtime_seconds": 53.624,
-      "average_score": 0.471641,
+      "average_peak_rss_gb": 3.745,
+      "average_rank": 8.454545,
+      "average_runtime_seconds": 56.165,
+      "average_score": 0.467672,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -813,12 +856,46 @@
       "task_type": "multiomics",
       "win_count": 0
     },
+    "MultiGATE": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 2.589,
+      "average_rank": 8.090909,
+      "average_runtime_seconds": 406.245,
+      "average_score": 0.51757,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "MultiGATE",
+      "task_type": "multiomics",
+      "win_count": 0
+    },
+    "MultiSP": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 3.098,
+      "average_rank": 2.181818,
+      "average_runtime_seconds": 44.447,
+      "average_score": 0.796769,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "MultiSP",
+      "task_type": "multiomics",
+      "win_count": 5
+    },
     "NicheCompass": {
       "appearance_count": 5,
       "average_peak_rss_gb": null,
-      "average_rank": 3.0,
+      "average_rank": 6.4,
       "average_runtime_seconds": null,
-      "average_score": 0.493383,
+      "average_score": 0.514991,
       "deep_learning": true,
       "gpu_models": [],
       "language": [
@@ -826,14 +903,48 @@
       ],
       "method": "NicheCompass",
       "task_type": "multiomics",
-      "win_count": 1
+      "win_count": 0
+    },
+    "PRESENT": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 3.473,
+      "average_rank": 4.636364,
+      "average_runtime_seconds": 68.744,
+      "average_score": 0.608886,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "PRESENT",
+      "task_type": "multiomics",
+      "win_count": 2
+    },
+    "SMART": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 3.036,
+      "average_rank": 4.545455,
+      "average_runtime_seconds": 33.915,
+      "average_score": 0.656777,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "SMART",
+      "task_type": "multiomics",
+      "win_count": 0
     },
     "SMOPCA": {
       "appearance_count": 11,
-      "average_peak_rss_gb": 14.689,
-      "average_rank": 3.909091,
-      "average_runtime_seconds": 171.049,
-      "average_score": 0.413642,
+      "average_peak_rss_gb": 14.182,
+      "average_rank": 8.909091,
+      "average_runtime_seconds": 178.695,
+      "average_score": 0.406911,
       "deep_learning": false,
       "gpu_models": [],
       "language": [
@@ -845,10 +956,10 @@
     },
     "SSGATE": {
       "appearance_count": 6,
-      "average_peak_rss_gb": 69.295,
-      "average_rank": 2.333333,
-      "average_runtime_seconds": 105.45,
-      "average_score": 0.642631,
+      "average_peak_rss_gb": 133.83,
+      "average_rank": 6.0,
+      "average_runtime_seconds": 124.233,
+      "average_score": 0.595505,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -858,14 +969,31 @@
       ],
       "method": "SSGATE",
       "task_type": "multiomics",
-      "win_count": 3
+      "win_count": 1
+    },
+    "SpaMosaic": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 2.022,
+      "average_rank": 3.272727,
+      "average_runtime_seconds": 23.964,
+      "average_score": 0.713843,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "SpaMosaic",
+      "task_type": "multiomics",
+      "win_count": 2
     },
     "SpatialGlue": {
       "appearance_count": 11,
-      "average_peak_rss_gb": 2.329,
-      "average_rank": 2.181818,
-      "average_runtime_seconds": 26.209,
-      "average_score": 0.706185,
+      "average_peak_rss_gb": 2.396,
+      "average_rank": 5.0,
+      "average_runtime_seconds": 26.585,
+      "average_score": 0.645417,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -875,14 +1003,31 @@
       ],
       "method": "SpatialGlue",
       "task_type": "multiomics",
-      "win_count": 4
+      "win_count": 1
+    },
+    "SpatialMETA": {
+      "appearance_count": 11,
+      "average_peak_rss_gb": 3.042,
+      "average_rank": 8.818182,
+      "average_runtime_seconds": 38.065,
+      "average_score": 0.43885,
+      "deep_learning": true,
+      "gpu_models": [
+        "NVIDIA RTX 5000 Ada Generation"
+      ],
+      "language": [
+        "Python"
+      ],
+      "method": "SpatialMETA",
+      "task_type": "multiomics",
+      "win_count": 0
     },
     "spaMGCN": {
       "appearance_count": 11,
-      "average_peak_rss_gb": 2.776,
-      "average_rank": 3.727273,
-      "average_runtime_seconds": 43.398,
-      "average_score": 0.460898,
+      "average_peak_rss_gb": 2.664,
+      "average_rank": 8.636364,
+      "average_runtime_seconds": 62.689,
+      "average_score": 0.459083,
       "deep_learning": true,
       "gpu_models": [
         "NVIDIA RTX 5000 Ada Generation"
@@ -892,14 +1037,14 @@
       ],
       "method": "spaMGCN",
       "task_type": "multiomics",
-      "win_count": 2
+      "win_count": 0
     },
     "spaVAE": {
       "appearance_count": 4,
       "average_peak_rss_gb": null,
-      "average_rank": 2.0,
+      "average_rank": 4.5,
       "average_runtime_seconds": null,
-      "average_score": 0.652857,
+      "average_score": 0.5922,
       "deep_learning": true,
       "gpu_models": [],
       "language": [
@@ -907,7 +1052,7 @@
       ],
       "method": "spaVAE",
       "task_type": "multiomics",
-      "win_count": 1
+      "win_count": 0
     }
   }
 }
