@@ -4,4 +4,6 @@ __pycache__
 .pytest_cache
 soi_bench_agent/data/raw
 soi_bench_agent/data/new_raw
+soi_bench_agent/data/0826
+soi_bench_agent/tests
 *.egg-info/
