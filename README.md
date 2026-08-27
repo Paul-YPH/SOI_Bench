@@ -17,57 +17,57 @@ In total, our benchmarking study includes 58 experimental datasets and 60 simula
 
 ### 🔬 Multi-slice Integration
 
-| Method | Version | GitHub Link |
-| :--- | :--- | :--- |
-| **STAGATE** | v1.0.0 | [Link](https://github.com/zhanglabtools/STAGATE) |
-| **DeepST** | github (1daa513) | [Link](https://github.com/JiangBioLab/DeepST) |
-| **GraphST** | v1.1.1 | [Link](https://github.com/JinmiaoChenLab/GraphST) |
-| **PRECAST** | v1.6.5 | [Link](https://github.com/feiyoung/PRECAST) |
-| **STG3Net** | github (c94bff4) | [Link](https://github.com/wenwenmin/STG3Net) |
-| **spatiAlign** | v1.0.2 | [Link](https://github.com/STOmics/Spatialign) |
-| **SEDR** | github (ef48360) | [Link](https://github.com/JinmiaoChenLab/SEDR/) |
-| **CellCharter** | v0.3.5 | [Link](https://github.com/CSOgroup/cellcharter) |
-| **BANKSY** | v1.4.0 | [Link](https://github.com/prabhakarlab/Banksy) |
-| **STADIA** | v1.0.1 | [Link](https://github.com/zhanglabtools/STADIA) |
-| **SpaDo** | v1.2.0 | [Link](https://github.com/bm2-lab/SpaDo) |
-| **STAMP** | v0.1.3 | [Link](https://github.com/JinmiaoChenLab/scTM) |
-| **spaVAE** | github (3673cad) | [Link](https://github.com/ttgump/spaVAE) |
-| **spCLUE** | github (bbd2c34) | [Link](https://github.com/EnchantedJoy/spCLUE) |
-| **Tacos** | github (843e50b) | [Link](https://github.com/0617spec/tacos) |
-| **stClinic** | v0.0.10 | [Link](https://github.com/cmzuo11/stClinic) |
-| **NicheCompass** | v0.2.3 | [Link](https://github.com/Lotfollahi-lab/nichecompass) |
-| **STAligner** | v1.0.0 | [Link](https://github.com/zhoux85/STAligner) |
-| **INSPIRE** | github (12b7516) | [Link](https://github.com/jiazhao97/INSPIRE) |
-| **stMSA** | github (221730c) | [Link](https://github.com/hannshu/stMSA) |
-| **SPIRAL** | v1.0 | [Link](https://github.com/guott15/SPIRAL) |
-| **STitch3D** | v1.0.3 | [Link](https://github.com/YangLabHKUST/STitch3D) |
-| **SPACEL** | v1.1.8 | [Link](https://github.com/QuKunLab/SPACEL) |
-| **SANTO** | github (b82a7b9) | [Link](https://github.com/leihouyeung/SANTO) |
-| **PASTE** | v1.4.0 | [Link](https://github.com/raphael-group/paste) |
-| **PASTE2** | v1.0.1 | [Link](https://github.com/raphael-group/paste2) |
-| **scSLAT** | v0.3.0 | [Link](https://github.com/gao-lab/SLAT) |
-| **Spateo** | v1.1.0 | [Link](https://github.com/aristoteleo/spateo-release) |
-| **moscot** | v0.3.5 | [Link](https://github.com/theislab/moscot) |
-| **STalign** | v1.0 | [Link](https://github.com/JEFworks-Lab/Stalign) |
-| **GPSA** | v0.8 | [Link](https://github.com/andrewcharlesjones/spatial-alignment) |
-| **CAST** | v0.4 | [Link](https://github.com/wanglab-broad/CAST) |
+| Method | Version | GitHub Link | Article |
+| :--- | :--- | :--- | :--- |
+| **STAGATE** | v1.0.0 | [Link](https://github.com/zhanglabtools/STAGATE) | [Link](https://doi.org/10.1038/s41467-022-29439-6) |
+| **DeepST** | github (1daa513) | [Link](https://github.com/JiangBioLab/DeepST) | [Link](https://doi.org/10.1093/nar/gkac901) |
+| **GraphST** | v1.1.1 | [Link](https://github.com/JinmiaoChenLab/GraphST) | [Link](https://doi.org/10.1038/s41467-023-36796-3) |
+| **PRECAST** | v1.6.5 | [Link](https://github.com/feiyoung/PRECAST) | [Link](https://doi.org/10.1038/s41467-023-35947-w) |
+| **STG3Net** | github (c94bff4) | [Link](https://github.com/wenwenmin/STG3Net) | [Link](https://doi.org/10.1109/BIBM62325.2024.10822331) |
+| **spatiAlign** | v1.0.2 | [Link](https://github.com/STOmics/Spatialign) | [Link](https://doi.org/10.1093/gigascience/giae042) |
+| **SEDR** | github (ef48360) | [Link](https://github.com/JinmiaoChenLab/SEDR/) | [Link](https://doi.org/10.1186/s13073-024-01283-x) |
+| **CellCharter** | v0.3.5 | [Link](https://github.com/CSOgroup/cellcharter) | [Link](https://doi.org/10.1038/s41588-023-01588-4) |
+| **BANKSY** | v1.4.0 | [Link](https://github.com/prabhakarlab/Banksy) | [Link](https://doi.org/10.1038/s41588-024-01664-3) |
+| **STADIA** | v1.0.1 | [Link](https://github.com/zhanglabtools/STADIA) | [Link](https://doi.org/10.1093/bioinformatics/btae611) |
+| **SpaDo** | v1.2.0 | [Link](https://github.com/bm2-lab/SpaDo) | [Link](https://doi.org/10.1186/s13059-024-03213-x) |
+| **STAMP** | v0.1.3 | [Link](https://github.com/JinmiaoChenLab/scTM) | [Link](https://doi.org/10.1038/s41592-024-02463-8) |
+| **spaVAE** | github (3673cad) | [Link](https://github.com/ttgump/spaVAE) | [Link](https://doi.org/10.1038/s41592-024-02257-y) |
+| **spCLUE** | github (bbd2c34) | [Link](https://github.com/EnchantedJoy/spCLUE) | [Link](https://doi.org/10.1186/s13059-025-03636-0) |
+| **Tacos** | github (843e50b) | [Link](https://github.com/0617spec/tacos) | [Link](https://doi.org/10.1371/journal.pcbi.1012948) |
+| **stClinic** | v0.0.10 | [Link](https://github.com/cmzuo11/stClinic) | [Link](https://doi.org/10.1038/s41467-025-60575-x) |
+| **NicheCompass** | v0.2.3 | [Link](https://github.com/Lotfollahi-lab/nichecompass) | [Link](https://doi.org/10.1038/s41588-025-02120-6) |
+| **STAligner** | v1.0.0 | [Link](https://github.com/zhoux85/STAligner) | [Link](https://doi.org/10.1038/s43588-023-00528-w) |
+| **INSPIRE** | github (12b7516) | [Link](https://github.com/jiazhao97/INSPIRE) | [Link](https://doi.org/10.1038/s41588-026-02579-x) |
+| **stMSA** | github (221730c) | [Link](https://github.com/hannshu/stMSA) | [Link](https://doi.org/10.1101/gr.280584.125) |
+| **SPIRAL** | v1.0 | [Link](https://github.com/guott15/SPIRAL) | [Link](https://doi.org/10.1186/s13059-023-03078-6) |
+| **STitch3D** | v1.0.3 | [Link](https://github.com/YangLabHKUST/STitch3D) | [Link](https://doi.org/10.1038/s42256-023-00734-1) |
+| **SPACEL** | v1.1.8 | [Link](https://github.com/QuKunLab/SPACEL) | [Link](https://doi.org/10.1038/s41467-023-43220-3) |
+| **SANTO** | github (b82a7b9) | [Link](https://github.com/leihouyeung/SANTO) | [Link](https://doi.org/10.1038/s41467-024-50308-x) |
+| **PASTE** | v1.4.0 | [Link](https://github.com/raphael-group/paste) | [Link](https://doi.org/10.1038/s41592-022-01459-6) |
+| **PASTE2** | v1.0.1 | [Link](https://github.com/raphael-group/paste2) | [Link](https://doi.org/10.1101/gr.277670.123) |
+| **scSLAT** | v0.3.0 | [Link](https://github.com/gao-lab/SLAT) | [Link](https://doi.org/10.1038/s41467-023-43105-5) |
+| **Spateo** | v1.1.0 | [Link](https://github.com/aristoteleo/spateo-release) | [Link](https://doi.org/10.1016/j.cell.2024.10.011) |
+| **moscot** | v0.3.5 | [Link](https://github.com/theislab/moscot) | [Link](https://doi.org/10.1038/s41586-024-08453-2) |
+| **STalign** | v1.0 | [Link](https://github.com/JEFworks-Lab/Stalign) | [Link](https://doi.org/10.1038/s41467-023-43915-7) |
+| **GPSA** | v0.8 | [Link](https://github.com/andrewcharlesjones/spatial-alignment) | [Link](https://doi.org/10.1038/s41592-023-01972-2) |
+| **CAST** | v0.4 | [Link](https://github.com/wanglab-broad/CAST) | [Link](https://doi.org/10.1038/s41592-024-02410-7) |
 
 ### 🧪 Spatial Multi-omics Integration
 
-| Method | Version | GitHub Link |
-| :--- | :--- | :--- |
-| **SpatialGlue** | v1.1.5 | [Link](https://github.com/JinmiaoChenLab/SpatialGlue) |
-| **SMOPCA** | v0.1.1 | [Link](https://github.com/cmhimself/SMOPCA) |
-| **COSMOS** | v1.0.1 | [Link](https://github.com/Lin-Xu-lab/COSMOS) |
-| **spaMGCN** | github (77dfe67) | [Link](https://github.com/hongfeiZhang-source/spaMGCN) |
-| **MultiGATE** | v0.1.0 | [Link](https://github.com/cuhklinlab/MultiGATE) |
-| **SpatialMETA** | v0.0.3.0 | [Link](https://github.com/WanluLiuLab/SpatialMETA) |
-| **SpaMosaic** | v1.0.3 | [Link](https://github.com/JinmiaoChenLab/SpaMosaic) |
-| **MultiSP** | v1.1.1 | [Link](https://github.com/jinworks/MultiSP) |
-| **PRESENT** | v1.0.2 | [Link](https://github.com/lizhen18THU/PRESENT) |
-| **SMART** | v0.1.1 | [Link](https://github.com/Xubin-s-Lab/SMART-main) |
-| **SSGATE** | github (706bc56) | [Link](https://github.com/Lv-BioInfo/SSGATE) |
-| **SWITCH** | github (cd575f9) | [Link](https://github.com/zzli123/SWITCH) |
+| Method | Version | GitHub Link | Article |
+| :--- | :--- | :--- | :--- |
+| **SpatialGlue** | v1.1.5 | [Link](https://github.com/JinmiaoChenLab/SpatialGlue) | [Link](https://doi.org/10.1038/s41592-024-02316-4) |
+| **SMOPCA** | v0.1.1 | [Link](https://github.com/cmhimself/SMOPCA) | [Link](https://doi.org/10.1186/s13059-025-03576-9) |
+| **COSMOS** | v1.0.1 | [Link](https://github.com/Lin-Xu-lab/COSMOS) | [Link](https://doi.org/10.1038/s41467-024-55204-y) |
+| **spaMGCN** | github (77dfe67) | [Link](https://github.com/hongfeiZhang-source/spaMGCN) | [Link](https://doi.org/10.1186/s13059-025-03637-z) |
+| **MultiGATE** | v0.1.0 | [Link](https://github.com/cuhklinlab/MultiGATE) | [Link](https://doi.org/10.1038/s41467-025-63418-x) |
+| **SpatialMETA** | v0.0.3.0 | [Link](https://github.com/WanluLiuLab/SpatialMETA) | [Link](https://doi.org/10.1038/s41467-025-63915-z) |
+| **SpaMosaic** | v1.0.3 | [Link](https://github.com/JinmiaoChenLab/SpaMosaic) | [Link](https://doi.org/10.1038/s41588-026-02573-3) |
+| **MultiSP** | v1.1.1 | [Link](https://github.com/jinworks/MultiSP) | [Link](https://doi.org/10.1016/j.xgen.2026.101141) |
+| **PRESENT** | v1.0.2 | [Link](https://github.com/lizhen18THU/PRESENT) | [Link](https://doi.org/10.1093/bib/bbag214) |
+| **SMART** | v0.1.1 | [Link](https://github.com/Xubin-s-Lab/SMART-main) | [Link](https://doi.org/10.1038/s41467-026-70821-5) |
+| **SSGATE** | github (706bc56) | [Link](https://github.com/Lv-BioInfo/SSGATE) | [Link](https://doi.org/10.1093/bib/bbae450) |
+| **SWITCH** | github (cd575f9) | [Link](https://github.com/zzli123/SWITCH) | [Link](https://doi.org/10.1038/s43588-025-00891-w) |
 
 ## 📊 Dataset Information
 
@@ -89,7 +89,7 @@ The benchmark is built on 33 source datasets spanning multiple species, tissues,
 | 12 | Mouse | Heart | Visium | [Link](https://figshare.com/collections/Reovirus_Induced_Myocarditis/5726372) | [Link](https://doi.org/10.1038/s44161-022-00138-1) |
 | 13 | Human | Liver | Visium | [Link](https://www.livercellatlas.org/index.php) | [Link](https://doi.org/10.1016/j.cell.2021.12.018) |
 | 14 | Mouse | Liver | Visium | [Link](https://www.livercellatlas.org/index.php) | [Link](https://doi.org/10.1016/j.cell.2021.12.018) |
-| 15 | Mouse | Brain | Visium | [GSE220442](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | [Link](https://doi.org/10.1186/s40478-022-01494-6) |
+| 15 | Mouse | Brain | Visium | [Link](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220442) | [Link](https://doi.org/10.1186/s40478-022-01494-6) |
 | 16 | Mouse | Embryo | Visium | [Link](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE237308) | [Link](https://doi.org/10.1038/s41467-023-40155-7) |
 | 17 | Human | Bowel | Visium | [Link](https://zenodo.org/records/7760264) | [Link](https://doi.org/10.1038/s41698-023-00488-4) |
 | 18 | Human | Prostate | Visium | [Link](https://data.mendeley.com/datasets/svw96g68dv/1) | [Link](https://doi.org/10.1038/s41586-022-05023-2) |
