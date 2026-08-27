@@ -16,7 +16,7 @@ TASK_ALIASES = {
 }
 
 PRIORITY_ALIASES = {
-    "accuracy": ["accuracy", "best", "strongest", "highest score", "most accurate"],
+    "accuracy": ["accuracy", "accurate", "best", "strongest", "highest score", "most accurate"],
     "speed": ["speed", "fast", "faster", "runtime", "quick"],
     "memory": ["memory", "ram", "lightweight", "resource efficient"],
     "balanced": ["balanced", "tradeoff", "default"],
