@@ -181,21 +181,17 @@ def run_STAligner(adata, **args_dict):
     gc.collect()
     
     adj_list = []
-    for ann in ann_list:
+    for idx, ann in enumerate(ann_list):
         ann.X = sp.csr_matrix(ann.X)
-        from sklearn.neighbors import NearestNeighbors
-        spatial_coords = ann.obsm['spatial']
-        nbrs = NearestNeighbors(n_neighbors=2).fit(spatial_coords) 
-        distances, indices = nbrs.kneighbors(spatial_coords)
-        nearest_distances = distances[:, 1] 
-        average_distance = np.mean(nearest_distances)
-        STAligner.Cal_Spatial_Net(ann, k_cutoff = knn) ###
+        STAligner.Cal_Spatial_Net(ann, k_cutoff = knn, model='KNN')
         # Normalization
+        sc.pp.highly_variable_genes(ann, flavor="seurat_v3", n_top_genes=min(3000, ann.shape[1]))
         sc.pp.normalize_total(ann, target_sum=1e4)
         sc.pp.log1p(ann)
-        sc.pp.highly_variable_genes(ann, flavor="seurat_v3", n_top_genes=min(3000, ann.shape[1]))
         ann = ann[:, ann.var['highly_variable']]
+        ann_list[idx] = ann
         adj_list.append(ann.uns['adj'])
+
     adata = anndata.concat(ann_list, join='inner', index_unique=None)
     adata.obs['original_clusters'] = adata.obs['Ground Truth'].astype('category')
     adata.obs["batch_name"] = adata.obs["batch"].astype('category')

@@ -83,10 +83,10 @@ def run_SPIRAL(adata, output_path, **args_dict):
         selected_sample = str(sample_list[IDX[k]])
         ann = ann_list[k].copy()
         ann.var_names_make_unique()
-
+        
+        sc.pp.highly_variable_genes(ann, flavor="seurat_v3", n_top_genes=min(3000, ann.shape[1], ann.shape[0])) ###
         sc.pp.normalize_total(ann, target_sum=1e4)
         sc.pp.log1p(ann)
-        sc.pp.highly_variable_genes(ann, flavor="seurat_v3", n_top_genes=min(3000, ann.shape[1], ann.shape[0]))
 
         mat1 = pd.DataFrame(ann.X.toarray() if isinstance(ann.X, scipy.sparse.spmatrix) else ann.X, columns=ann.var_names, index=ann.obs_names)
 
@@ -174,7 +174,7 @@ def run_SPIRAL(adata, output_path, **args_dict):
 
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('--seed', type=int, default=0, help='The seed of initialization.')
+    parser.add_argument('--seed', type=int, default=seed, help='The seed of initialization.')
     parser.add_argument('--AEdims', type=list, default=[N,[512],32], help='Dim of encoder.')
     parser.add_argument('--AEdimsR', type=list, default=[32,[512],N], help='Dim of decoder.')
     parser.add_argument('--GSdims', type=list, default=[512,32], help='Dim of GraphSAGE.')

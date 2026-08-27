@@ -26,7 +26,13 @@ def compute_scs(adata,
             tmp = adata[adata.obs[batch_key] == batch]
             scs_value = spatial_coherence_score_optimized(tmp, label_key = cluster_key, spatial_key=spatial_key, degree=degree)
             results.append({'metric': 'scs', 'value': scs_value, 'group': f'{batch}'})
-    if spatial_aligned_key in adata.obsm.keys():
+    # The aligned-coordinate half must not be able to abort the per-batch half
+    # above: a failed registration leaves NaN here, while the per-batch metrics
+    # read `spatial_key` and stay valid.  Skip only this half instead of raising
+    # out of the whole function.  (`spatial_key` gets no such guard on purpose --
+    # it is input data, and NaN there should still fail loudly.)
+    if spatial_aligned_key in adata.obsm.keys() and np.isfinite(
+            np.asarray(adata.obsm[spatial_aligned_key], dtype=float)).all():
         if adata.shape[0] > 50000: adata = adata[np.random.choice(adata.shape[0], 50000, replace=False)].copy()
         scs_value = spatial_coherence_score_optimized(adata, label_key = label_key, spatial_key=spatial_aligned_key, degree=degree)
         results.append({'metric': 'scs', 'value': scs_value, 'group': f'{label_key}'})

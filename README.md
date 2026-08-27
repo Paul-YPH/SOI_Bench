@@ -13,7 +13,7 @@ In this study, we present a comprehensive benchmark to systematically evaluate t
 
 ## 🧬 Methods information
 
-In total, our benchmarking study includes 58 experimental datasets and 60 simulated datasets, derived from 33 distinct source datasets, and systematically assesses a total of 37 integration methods.
+In total, our benchmarking study includes 58 experimental datasets and 60 simulated datasets, derived from 33 distinct source datasets, and systematically assesses a total of 44 integration methods.
 
 ### 🔬 Multi-slice Integration
 
@@ -60,7 +60,14 @@ In total, our benchmarking study includes 58 experimental datasets and 60 simula
 | **SMOPCA** | v0.1.1 | [Link](https://github.com/cmhimself/SMOPCA) |
 | **COSMOS** | v1.0.1 | [Link](https://github.com/Lin-Xu-lab/COSMOS) |
 | **spaMGCN** | github (77dfe67) | [Link](https://github.com/hongfeiZhang-source/spaMGCN) |
+| **MultiGATE** | v0.1.0 | [Link](https://github.com/cuhklinlab/MultiGATE) |
+| **SpatialMETA** | v0.0.3.0 | [Link](https://github.com/WanluLiuLab/SpatialMETA) |
+| **SpaMosaic** | v1.0.3 | [Link](https://github.com/JinmiaoChenLab/SpaMosaic) |
+| **MultiSP** | v1.1.1 | [Link](https://github.com/jinworks/MultiSP) |
+| **PRESENT** | v1.0.2 | [Link](https://github.com/lizhen18THU/PRESENT) |
+| **SMART** | v0.1.1 | [Link](https://github.com/Xubin-s-Lab/SMART-main) |
 | **SSGATE** | github (706bc56) | [Link](https://github.com/Lv-BioInfo/SSGATE) |
+| **SWITCH** | github (cd575f9) | [Link](https://github.com/zzli123/SWITCH) |
 
 ## 📊 Dataset Information
 

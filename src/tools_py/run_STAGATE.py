@@ -34,9 +34,9 @@ def run_STAGATE(adata, **args_dict):
     
     # Preprocess data
     print('### Preprocessing data...')
+    sc.pp.highly_variable_genes(adata, flavor="seurat_v3", n_top_genes=min(3000, adata.shape[1]))
     sc.pp.normalize_total(adata, target_sum=1e4)
     sc.pp.log1p(adata)
-    sc.pp.highly_variable_genes(adata, flavor="seurat_v3", n_top_genes=min(3000, adata.shape[1]))
     # Train STAGATE
     print('### Performing STAGATE...')
     adata = STAGATE_pyG.train_STAGATE(adata, device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu'))

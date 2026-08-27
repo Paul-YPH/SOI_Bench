@@ -20,7 +20,13 @@ def compute_asw_spatial(adata,
             location_batch = adata.obsm[spatial_key][adata.obs[batch_key] == batch]
             asw_spatail_value = _compute_asw_spatial(label_batch, location_batch)
             results.append({'metric': 'asw_spatial', 'value': asw_spatail_value, 'group': f'{batch}'})    
-    if spatial_aligned_key in adata.obsm.keys():
+    # The aligned-coordinate half must not be able to abort the per-batch half
+    # above: a failed registration leaves NaN here, while the per-batch metrics
+    # read `spatial_key` and stay valid.  Skip only this half instead of raising
+    # out of the whole function.  (`spatial_key` gets no such guard on purpose --
+    # it is input data, and NaN there should still fail loudly.)
+    if spatial_aligned_key in adata.obsm.keys() and np.isfinite(
+            np.asarray(adata.obsm[spatial_aligned_key], dtype=float)).all():
         label = adata.obs[label_key]
         location = adata.obsm[spatial_aligned_key]
         asw_spatail_value = _compute_asw_spatial(label, location)

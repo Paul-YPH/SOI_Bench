@@ -49,16 +49,20 @@ def run_SEDR(adata, **args_dict):
     # Preprocess data
     # sc.pp.filter_genes(adata, min_cells=50)
     # sc.pp.filter_genes(adata, min_counts=10)
-    sc.pp.normalize_total(adata, target_sum=1e6)
     sc.pp.highly_variable_genes(adata, flavor="seurat_v3", n_top_genes=min(3000, adata.shape[1],adata.shape[0]))
+    sc.pp.normalize_total(adata, target_sum=1e6)
     adata = adata[:, adata.var['highly_variable'] == True]
     sc.pp.scale(adata)
     # Perform PCA
     adata_X = PCA(n_components=min(pcs, adata.shape[1]-1,adata.shape[0]-1)).fit_transform(adata.X)
     adata.obsm['X_pca'] = adata_X
+
+    del adata_X
+    gc.collect()
+
     # Perform SEDR
     sedr_net = SEDR.Sedr(adata.obsm['X_pca'], graph_dict, mode='clustering', device='cuda:0')
-    using_dec = False
+    using_dec = True
     if using_dec:
         sedr_net.train_with_dec()
     else:

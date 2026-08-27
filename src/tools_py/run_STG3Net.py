@@ -61,8 +61,8 @@ def run_STG3Net(adata, config_dir, **args_dict):
     del ann_list
     gc.collect()
     
-    sc.pp.normalize_total(adata, target_sum=1e4)
     sc.pp.highly_variable_genes(adata, flavor="seurat_v3", n_top_genes=min(3000, adata.shape[1],adata.shape[0]))
+    sc.pp.normalize_total(adata, target_sum=1e4)
     adata = adata[:, adata.var['highly_variable'] == True]
     sc.pp.scale(adata)
 

@@ -107,10 +107,8 @@ def run_SpaDo(adata, **args_dict):
     ### embedding
     cell_type_distribution<-cell_type_distribution_multiple[["cell_type_distribution_combine"]]
     DD<-DistributionDistance(cell_type_distribution,distance = "JSD",no_cores=1)
-    pca_result <- prcomp(DD,center = TRUE, scale. = TRUE)
-    embeddings<-pca_result$x[, 1:50]
-    embeddings<-as.data.frame(embeddings)
-    colnames(embeddings) <- paste('PC', 1:50, sep = '')
+    embeddings <- as.data.frame(cell_type_distribution)
+    colnames(embeddings) <- paste0('Dim', 1:ncol(embeddings))
     rownames(embeddings) <- names(tmp)
 
     library(fastcluster)

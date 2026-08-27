@@ -27,13 +27,6 @@ def run_spaVAE_batch(adata, **args_dict):
     del adata
     gc.collect()
     
-    lr = 1e-3
-    if 'data_id' in ann_list[0].obs.columns:
-        data_id = ann_list[0].obs['data_id'].unique()[0]
-        if data_id == 'SD6':
-            lr =  1e-4
-            print(f"Detected SD6: Scaling down learning rate to {lr}")
-
     parser = argparse.ArgumentParser(description='Spatial dependency-aware variational autoencoder for integrating batches of data', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument('--data_file', default='data.h5')
     parser.add_argument('--batch_size', default="auto")
@@ -135,9 +128,6 @@ def run_spaVAE_batch(adata, **args_dict):
     x = np.concatenate(x_list, axis=0).astype('float32')       # shape: [total_spots, genes]
     loc = np.concatenate(loc_list, axis=0).astype('float32')      # shape: [total_spots, 2]
     batch = np.concatenate(batch_list, axis=0).astype('float32')   # shape: [total_spots, n_batch]
-
-    original_loc = np.concatenate(loc_list, axis=0)
-
     meta = pd.concat(meta_list, axis=0)
     
     if args.batch_size == "auto":
@@ -197,8 +187,9 @@ def run_spaVAE_batch(adata, **args_dict):
     model = model.to(args.device)
 
     t0 = time()
+
     model.train_model(pos=loc, ncounts=adata.X, raw_counts=adata.raw.X, size_factors=adata.obs.size_factors, batch=batch,
-                lr=lr, weight_decay=args.weight_decay, batch_size=args.batch_size, num_samples=args.num_samples,
+                lr=args.lr, weight_decay=args.weight_decay, batch_size=args.batch_size, num_samples=args.num_samples,
                 train_size=args.train_size, maxiter=args.maxiter, patience=args.patience, save_model=True, model_weights=args.model_file)
     print('Training time: %d seconds.' % int(time() - t0))
 
@@ -209,8 +200,6 @@ def run_spaVAE_batch(adata, **args_dict):
     print('### Clustering...')
     adata = clustering(adata, use_rep='integrated', label_key='Ground Truth', method=clust)
     adata.obs['benchmark_cluster'] = adata.obs[clust]
-    adata.obs['batch'] = np.argmax(batch, axis=1).astype(str)
-    adata.obsm['spatial'] = original_loc
     
     adata = create_lightweight_adata(adata, config, args_dict=args_dict)
     
