@@ -22,7 +22,7 @@
       <div class="header-links">
         <div id="mode-indicator" class="mode-indicator">
           <span class="mode-dot"></span>
-          <span id="mode-text">Panel Lookup Mode (Connect API Key for Chat)</span>
+          <span id="mode-text">API Not Connected (Panel Lookup Only)</span>
         </div>
         <button id="btn-toggle-api" type="button" class="btn-outline">API Key Settings</button>
         <button id="btn-reset" type="button" class="btn-outline">Reset Session</button>
@@ -31,25 +31,39 @@
     </div>
   </header>
 
-  <section id="api-drawer" class="api-drawer hidden">
+  <section id="api-drawer" class="api-drawer">
     <div class="api-inner">
       <div class="api-grid">
         <div class="field-group">
-          <label for="input-api-key">OpenAI-Compatible API Key (Required for Free-Text Chat)</label>
-          <input id="input-api-key" type="password" placeholder="sk-... (connect to enable natural-language LLM Q&amp;A)" autocomplete="off" />
+          <label for="select-api-provider">Provider Preset</label>
+          <select id="select-api-provider">
+            <option value="openai">OpenAI</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="custom">Custom (OpenAI-Compatible)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="input-api-key">API Key (Required for Free-Text Chat)</label>
+          <input id="input-api-key" type="password" placeholder="sk-... (enter key, then click Test &amp; Connect)" autocomplete="off" />
         </div>
         <div class="field-group">
           <label for="input-api-model">Model</label>
-          <input id="input-api-model" type="text" value="gpt-5-mini" placeholder="gpt-5-mini / gpt-4o-mini" />
+          <input id="input-api-model" type="text" value="gpt-5-mini" placeholder="gpt-5-mini / deepseek-chat" />
         </div>
         <div class="field-group">
-          <label for="input-api-base">API Base URL (OpenAI-Compatible)</label>
+          <label for="input-api-base">API Base URL</label>
           <input id="input-api-base" type="text" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1" />
         </div>
-        <button id="btn-clear-api" type="button" class="btn-outline">Clear Key</button>
+        <button id="btn-test-api" type="button" class="btn-primary">Test &amp; Connect API</button>
+        <button id="btn-clear-api" type="button" class="btn-outline">Disconnect</button>
+      </div>
+      <div id="api-status-banner" class="api-status-banner disconnected" role="status" aria-live="polite">
+        <span class="status-badge-dot"></span>
+        <span id="api-status-text">Not connected. Select a Provider (e.g., OpenAI or DeepSeek), enter your API Key, Model, and Base URL, then click "Test &amp; Connect API" to unlock free-text LLM chat.</span>
       </div>
       <p class="api-note">
-        Privacy: Your API key stays strictly in your local browser tab memory and connects directly from your browser to the API endpoint above. Without an API key, use the right-hand panel for exact benchmark lookups.
+        Privacy: Your API key is held strictly in your local browser tab memory and connects directly from your browser to the API Base URL above. Without connecting an API, use the right-hand panel for exact benchmark lookups.
       </p>
     </div>
   </section>

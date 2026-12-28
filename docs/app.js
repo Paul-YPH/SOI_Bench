@@ -798,6 +798,84 @@ class WebConversationAgent {
     return renderRuleBasedAnswer(this.profile, result);
   }
 
+  parseApiError(status, errTxt, model, base) {
+    let serverMsg = "";
+    try {
+      const j = JSON.parse(errTxt);
+      serverMsg = (j && j.error && (j.error.message || j.error.code)) || (j && j.message) || "";
+    } catch (_) {}
+    const detail = (serverMsg || errTxt || "").replace(/\s+/g, " ").trim().slice(0, 180);
+    if (status === 401) {
+      return `HTTP 401 Invalid API Key (${detail || "authentication failed"}). Check that your API Key matches ${base}.`;
+    }
+    if (status === 402 || status === 429) {
+      return `HTTP ${status} Quota / Balance Limit (${detail || "rate limit or insufficient balance"}).`;
+    }
+    if (status === 400 || status === 404) {
+      return `HTTP ${status} Model or Endpoint Mismatch (${detail || "not found"}). Check that Model "${model}" is valid on ${base} (e.g., use "deepseek-chat" with https://api.deepseek.com/v1).`;
+    }
+    return `HTTP ${status}${detail ? `: ${detail}` : ""}`;
+  }
+
+  async testConnection(apiConfig) {
+    const key = (apiConfig && apiConfig.apiKey ? apiConfig.apiKey : "").trim();
+    const model = (apiConfig && apiConfig.model ? apiConfig.model : "").trim();
+    const base = (apiConfig && apiConfig.baseUrl ? apiConfig.baseUrl : "").trim().replace(/\/+$/, "");
+
+    if (!key) return { ok: false, error: "API Key is empty. Paste your API Key first." };
+    if (!model) return { ok: false, error: "Model name is empty (e.g., gpt-5-mini or deepseek-chat)." };
+    if (!/^https?:\/\/.+/i.test(base)) {
+      return { ok: false, error: "API Base URL must start with https:// or http:// (e.g., https://api.openai.com/v1)." };
+    }
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+    const t0 = Date.now();
+
+    try {
+      const resp = await fetch(`${base}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${key}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: "Reply with the single word: OK" },
+            { role: "user", content: "Ping" },
+          ],
+        }),
+        signal: controller ? controller.signal : undefined,
+      });
+
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        return { ok: false, error: this.parseApiError(resp.status, errTxt, model, base) };
+      }
+      const data = await resp.json();
+      if (!data || !Array.isArray(data.choices) || data.choices.length === 0) {
+        return { ok: false, error: `Unexpected response format from ${base}/chat/completions (missing choices array).` };
+      }
+      return {
+        ok: true,
+        resolvedModel: data.model || model,
+        baseUrl: base,
+        latencyMs: Math.max(1, Date.now() - t0),
+      };
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        return { ok: false, error: `Connection timed out after 20s when reaching ${base}. Check your network or API Base URL.` };
+      }
+      return {
+        ok: false,
+        error: `Cannot reach ${base}/chat/completions (${(err && err.message) || "network or CORS error"}). Check that the API Base URL is correct.`,
+      };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   async callOpenAI(apiConfig, systemText, userText) {
     const base = (apiConfig.baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
     const model = apiConfig.model || "gpt-5-mini";
@@ -820,7 +898,7 @@ class WebConversationAgent {
     });
     if (!resp.ok) {
       const errTxt = await resp.text();
-      throw new Error(`API HTTP ${resp.status}: ${errTxt.slice(0, 160)}`);
+      throw new Error(this.parseApiError(resp.status, errTxt, model, base));
     }
     const data = await resp.json();
     return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
@@ -1103,6 +1181,12 @@ function renderMarkdown(md) {
 }
 
 /* Browser UI Initialization */
+const PROVIDER_PRESETS = {
+  openai: { model: "gpt-5-mini", baseUrl: "https://api.openai.com/v1" },
+  deepseek: { model: "deepseek-chat", baseUrl: "https://api.deepseek.com/v1" },
+  openrouter: { model: "openai/gpt-4o-mini", baseUrl: "https://openrouter.ai/api/v1" },
+};
+
 function initBrowserUI() {
   if (typeof window === "undefined" || !window.document || !window.SOI_BENCH_KB) return;
   const kb = window.SOI_BENCH_KB;
@@ -1111,10 +1195,14 @@ function initBrowserUI() {
   const els = {
     apiToggle: document.getElementById("btn-toggle-api"),
     apiDrawer: document.getElementById("api-drawer"),
+    apiProvider: document.getElementById("select-api-provider"),
     apiKey: document.getElementById("input-api-key"),
     apiModel: document.getElementById("input-api-model"),
     apiBase: document.getElementById("input-api-base"),
+    apiTestBtn: document.getElementById("btn-test-api"),
     apiClear: document.getElementById("btn-clear-api"),
+    apiBanner: document.getElementById("api-status-banner"),
+    apiBannerText: document.getElementById("api-status-text"),
     modePill: document.getElementById("mode-indicator"),
     modeText: document.getElementById("mode-text"),
     stream: document.getElementById("messages-stream"),
@@ -1134,6 +1222,11 @@ function initBrowserUI() {
     applyProfileBtn: document.getElementById("btn-apply-profile"),
   };
 
+  // Strict 5-state API connection lifecycle: "disconnected" | "untested" | "testing" | "connected" | "failed"
+  let apiState = "disconnected";
+  let verifiedApiConfig = null;
+  let lastApiMessage = "";
+
   // Populate dynamic dropdowns from KB
   const addOptions = (sel, items) => {
     items.forEach((v) => {
@@ -1147,32 +1240,151 @@ function initBrowserUI() {
   addOptions(els.pSpecies, agent.parser.species);
   addOptions(els.pTissue, agent.parser.tissues.slice().sort());
 
-  function hasApiKey() {
-    return Boolean(els.apiKey.value.trim());
+  function isApiConnected() {
+    return apiState === "connected" && verifiedApiConfig !== null;
   }
 
   function openApiSettings() {
     els.apiDrawer.classList.remove("hidden");
-    els.apiKey.focus();
+    if (!els.apiKey.value.trim()) {
+      els.apiKey.focus();
+    } else {
+      els.apiTestBtn.focus();
+    }
   }
 
-  function updateModeIndicator() {
-    const active = hasApiKey();
-    els.modePill.classList.toggle("llm-active", active);
-    els.modeText.textContent = active
-      ? `LLM Agent Connected (${els.apiModel.value.trim() || "gpt-5-mini"})`
-      : "Panel Lookup Mode (Connect API Key for Chat)";
-    els.input.placeholder = active
-      ? "Ask freely about your spatial omics dataset, or follow up on memory, runtime, GPU requirements, or method trade-offs..."
-      : "Connect an API key above to ask free-text questions, or select dataset parameters in the right-hand panel...";
+  function renderApiStatusUI() {
+    els.modePill.classList.remove("llm-active", "llm-pending", "llm-testing", "llm-error");
+    els.apiBanner.classList.remove("disconnected", "untested", "testing", "connected", "failed");
+
+    if (apiState === "connected" && verifiedApiConfig) {
+      els.modePill.classList.add("llm-active");
+      els.modeText.textContent = `API Connected (${verifiedApiConfig.resolvedModel || verifiedApiConfig.model})`;
+      els.apiBanner.classList.add("connected");
+      els.apiBannerText.textContent =
+        lastApiMessage ||
+        `Connected & Verified: Model "${verifiedApiConfig.model}" at ${verifiedApiConfig.baseUrl} is active. Free-text LLM chat is unlocked.`;
+      els.input.placeholder =
+        "API connected! Ask freely about your spatial omics dataset, or follow up on memory, runtime, GPU requirements, or trade-offs...";
+      els.apiTestBtn.disabled = false;
+      els.apiTestBtn.textContent = "Re-Test API";
+    } else if (apiState === "testing") {
+      els.modePill.classList.add("llm-testing");
+      els.modeText.textContent = "Testing API Connection...";
+      els.apiBanner.classList.add("testing");
+      els.apiBannerText.textContent = lastApiMessage || "Testing connection to API endpoint...";
+      els.input.placeholder = "Waiting for API connection test to finish...";
+      els.apiTestBtn.disabled = true;
+      els.apiTestBtn.textContent = "Testing...";
+    } else if (apiState === "untested") {
+      els.modePill.classList.add("llm-pending");
+      els.modeText.textContent = "API Untested (Click Test & Connect)";
+      els.apiBanner.classList.add("untested");
+      els.apiBannerText.textContent =
+        'Settings modified (not yet verified). Click "Test & Connect API" to verify your API Key, Model, and Base URL before sending free-text messages.';
+      els.input.placeholder =
+        'API settings not tested yet — click "Test & Connect API" above first, or use the right-hand panel...';
+      els.apiTestBtn.disabled = false;
+      els.apiTestBtn.textContent = "Test & Connect API";
+    } else if (apiState === "failed") {
+      els.modePill.classList.add("llm-error");
+      els.modeText.textContent = "API Connection Failed";
+      els.apiBanner.classList.add("failed");
+      els.apiBannerText.textContent = `Connection Failed: ${lastApiMessage}`;
+      els.input.placeholder =
+        "API connection failed — fix settings above and click Test & Connect API, or use the right-hand panel...";
+      els.apiTestBtn.disabled = false;
+      els.apiTestBtn.textContent = "Test & Connect API";
+    } else {
+      els.modeText.textContent = "API Not Connected (Panel Lookup Only)";
+      els.apiBanner.classList.add("disconnected");
+      els.apiBannerText.textContent =
+        'Not connected. Select a Provider (e.g., OpenAI or DeepSeek), enter your API Key, Model, and Base URL, then click "Test & Connect API" to unlock free-text LLM chat.';
+      els.input.placeholder =
+        "Connect & test an API key above to ask free-text questions, or select dataset parameters in the right-hand panel...";
+      els.apiTestBtn.disabled = false;
+      els.apiTestBtn.textContent = "Test & Connect API";
+    }
+  }
+
+  function markApiModified() {
+    verifiedApiConfig = null;
+    lastApiMessage = "";
+    apiState = els.apiKey.value.trim() ? "untested" : "disconnected";
+    renderApiStatusUI();
+  }
+
+  async function handleTestAndConnect() {
+    const candidate = {
+      apiKey: els.apiKey.value.trim(),
+      model: els.apiModel.value.trim(),
+      baseUrl: els.apiBase.value.trim(),
+    };
+    apiState = "testing";
+    verifiedApiConfig = null;
+    lastApiMessage = `Testing connection to model "${candidate.model || "(empty)"}" at ${candidate.baseUrl || "(empty)"}...`;
+    renderApiStatusUI();
+
+    const res = await agent.testConnection(candidate);
+    if (res.ok) {
+      apiState = "connected";
+      verifiedApiConfig = {
+        apiKey: candidate.apiKey,
+        model: candidate.model,
+        resolvedModel: res.resolvedModel,
+        baseUrl: res.baseUrl,
+      };
+      lastApiMessage = `Connected & Verified: "${res.resolvedModel}" at ${res.baseUrl} responded in ${res.latencyMs} ms. Free-text LLM conversation is now unlocked.`;
+    } else {
+      apiState = "failed";
+      verifiedApiConfig = null;
+      lastApiMessage = res.error;
+    }
+    renderApiStatusUI();
   }
 
   els.apiToggle.addEventListener("click", () => els.apiDrawer.classList.toggle("hidden"));
-  els.apiKey.addEventListener("input", updateModeIndicator);
-  els.apiModel.addEventListener("input", updateModeIndicator);
+
+  els.apiProvider.addEventListener("change", () => {
+    const preset = PROVIDER_PRESETS[els.apiProvider.value];
+    if (preset) {
+      els.apiModel.value = preset.model;
+      els.apiBase.value = preset.baseUrl;
+    }
+    markApiModified();
+  });
+
+  els.apiKey.addEventListener("input", markApiModified);
+  els.apiModel.addEventListener("input", markApiModified);
+  els.apiBase.addEventListener("input", () => {
+    const url = els.apiBase.value.trim().toLowerCase();
+    if (url.includes("api.deepseek.com") && els.apiProvider.value !== "deepseek") {
+      els.apiProvider.value = "deepseek";
+    } else if (url.includes("api.openai.com") && els.apiProvider.value !== "openai") {
+      els.apiProvider.value = "openai";
+    } else if (url.includes("openrouter.ai") && els.apiProvider.value !== "openrouter") {
+      els.apiProvider.value = "openrouter";
+    }
+    markApiModified();
+  });
+
+  [els.apiKey, els.apiModel, els.apiBase].forEach((inp) => {
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleTestAndConnect();
+      }
+    });
+  });
+
+  els.apiTestBtn.addEventListener("click", handleTestAndConnect);
+
   els.apiClear.addEventListener("click", () => {
     els.apiKey.value = "";
-    updateModeIndicator();
+    verifiedApiConfig = null;
+    lastApiMessage = "";
+    apiState = "disconnected";
+    renderApiStatusUI();
   });
 
   function syncSidebarFromProfile() {
@@ -1293,7 +1505,9 @@ function initBrowserUI() {
     if (warning) inner += `<div class="toast-warn">${escapeHtml(warning)}</div>`;
     inner += renderMarkdown(markdownText);
     if (needApiCta) {
-      inner += `<div class="connect-api-cta"><button type="button" class="btn-connect-inline">Connect API Key to Ask LLM Agent</button></div>`;
+      const btnLabel =
+        apiState === "untested" ? "Test & Connect API Now" : "Configure & Test API Connection";
+      inner += `<div class="connect-api-cta"><button type="button" class="btn-connect-inline">${escapeHtml(btnLabel)}</button></div>`;
     }
     if (role === "assistant" && result && responseMode !== "follow_up_qa") {
       inner += renderEvidenceCards(result);
@@ -1304,13 +1518,49 @@ function initBrowserUI() {
       btn.addEventListener("click", () => submitUserQuery(btn.getAttribute("data-q")));
     });
     bubble.querySelectorAll(".btn-connect-inline").forEach((btn) => {
-      btn.addEventListener("click", openApiSettings);
+      btn.addEventListener("click", () => {
+        openApiSettings();
+        if (apiState === "untested" && els.apiKey.value.trim()) {
+          handleTestAndConnect();
+        }
+      });
     });
 
     row.appendChild(roleLabel);
     row.appendChild(bubble);
     els.stream.appendChild(row);
     els.stream.scrollTop = els.stream.scrollHeight;
+  }
+
+  function buildUnconnectedNotice() {
+    if (apiState === "untested") {
+      return [
+        "## API Not Yet Tested & Connected",
+        "You entered or modified API settings above, but the connection has not been verified yet.",
+        '- Click **Test & Connect API** in the top settings bar (or the button below) to verify your **API Key**, **Model**, and **API Base URL**, then send your message again.',
+        "- Or use the **right-hand Dataset Profile panel** for offline benchmark lookup without an API.",
+      ].join("\n");
+    }
+    if (apiState === "failed") {
+      return [
+        "## API Connection Not Active",
+        `Your last API connection test failed (\`${lastApiMessage || "unverified endpoint"}\`).`,
+        "- Please fix your **API Key**, **Model**, or **API Base URL** above and click **Test & Connect API** before sending free-text messages.",
+        "- Or use the **right-hand Dataset Profile panel** for offline benchmark lookup.",
+      ].join("\n");
+    }
+    if (apiState === "testing") {
+      return [
+        "## API Connection Test in Progress",
+        "Please wait for the ongoing API connection test above to complete before sending a free-text message.",
+      ].join("\n");
+    }
+    return [
+      "## API Connection Required for Free-Text Chat",
+      "Free-text messages require a verified LLM API connection.",
+      "- **To ask free-text questions**: select a **Provider** (e.g., `OpenAI` or `DeepSeek`) in the top bar, enter your **API Key**, **Model**, and **API Base URL**, and click **Test & Connect API**.",
+      "- **Without connecting an API**: select your dataset parameters in the **right-hand Dataset Profile panel** and click **Run Benchmark Match** (or click a preset benchmark scenario above).",
+    ].join("\n");
   }
 
   async function submitUserQuery(rawText) {
@@ -1328,10 +1578,9 @@ function initBrowserUI() {
     appendMessage("user", text);
     els.input.value = "";
 
-    if (!hasApiKey()) {
+    if (!isApiConnected()) {
       openApiSettings();
-      const out = await agent.respond(text, null);
-      appendMessage("assistant", out.text, null, out.responseMode, null, out.needApiCta);
+      appendMessage("assistant", buildUnconnectedNotice(), null, "api_required", null, apiState !== "testing");
       return;
     }
 
@@ -1339,12 +1588,13 @@ function initBrowserUI() {
     els.sendBtn.textContent = "Thinking...";
 
     try {
-      const apiCfg = {
-        apiKey: els.apiKey.value.trim(),
-        model: els.apiModel.value.trim() || "gpt-5-mini",
-        baseUrl: els.apiBase.value.trim() || "https://api.openai.com/v1",
-      };
-      const out = await agent.respond(text, apiCfg);
+      const out = await agent.respond(text, verifiedApiConfig);
+      if (out.responseMode === "api_error") {
+        apiState = "failed";
+        verifiedApiConfig = null;
+        lastApiMessage = "Request failed during chat; please re-test your API settings.";
+        renderApiStatusUI();
+      }
       syncSidebarFromProfile();
       appendMessage("assistant", out.text, out.result, out.responseMode, agent.lastWarning, out.needApiCta);
     } finally {
@@ -1355,7 +1605,7 @@ function initBrowserUI() {
 
   function executePanelLookup(customQueryText = null) {
     const summaryStr = agent.formatProfileSummary(agent.profile);
-    if (hasApiKey()) {
+    if (isApiConnected()) {
       const q = customQueryText || `Recommend spatial omics integration methods for dataset profile: ${summaryStr}.`;
       submitUserQuery(q);
       return;
@@ -1368,7 +1618,7 @@ function initBrowserUI() {
   function appendWelcome() {
     appendMessage(
       "assistant",
-      "Welcome to **SOI_Bench Recommendation Agent**.\n\n- **Without an API Key**: Select your dataset parameters in the **right-hand Dataset Profile panel** and click **Run Benchmark Match** (or click a preset benchmark scenario above) to look up exact benchmark results. If a combination is not directly covered in the benchmark, you will be prompted to connect an API key.\n- **With an API Key**: Click **API Key Settings** at the top right to connect your OpenAI-compatible API key for open-ended natural-language conversation, follow-up Q&A, and cross-scenario LLM reasoning."
+      "Welcome to **SOI_Bench Recommendation Agent**.\n\n- **To chat in natural language**: Select a **Provider** (`OpenAI`, `DeepSeek`, etc.) in the top bar, enter your **API Key**, **Model**, and **API Base URL**, and click **Test & Connect API**. Free-text chat unlocks once the connection test turns green.\n- **Without connecting an API**: Use the **right-hand Dataset Profile panel** and click **Run Benchmark Match** (or click a preset benchmark scenario above) for exact benchmark lookups."
     );
   }
 
@@ -1401,7 +1651,7 @@ function initBrowserUI() {
     executePanelLookup();
   });
 
-  updateModeIndicator();
+  renderApiStatusUI();
   appendWelcome();
 }
 
