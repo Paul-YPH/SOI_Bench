@@ -8,6 +8,8 @@
 
 In this Registered Report, we present a comprehensive benchmark to systematically evaluate computational methods for spatial omics data integration across multi-slice and multi-omics settings. By providing a structured comparison across six evaluation dimensions and scenario-specific guidelines, `SOI_Bench` aims to assist researchers in selecting suitable integration methods for spatial omics studies and facilitating reproducible integrative analyses.
 
+> **🌐 Interactive Web Recommendation Agent**: Try the zero-install browser interface at **[https://paul-yph.github.io/SOI_Bench/](https://paul-yph.github.io/SOI_Bench/)** (or open `docs/index.html` locally). Works out-of-the-box without an API key for deterministic benchmark matching, or with your own OpenAI-compatible API key for full conversational LLM synthesis.
+
 ![Overview of SOI_Bench](images/overview.png)
 
 ## 🧬 Methods Information
@@ -184,9 +186,17 @@ param_space = [
 
 All random seeds are fixed across Python and R to ensure deterministic replication across runs.
 
-## 🤖 LLM-Assisted Method Recommendation Agent (`soi_bench_agent/`)
+## 🤖 LLM-Assisted Method Recommendation Agent (`docs/` Web App & `soi_bench_agent/` CLI)
 
-`soi_bench_agent/` implements an interactive multi-turn CLI recommendation agent grounded in the empirical `SOI_Bench` knowledge base across all 44 benchmarked methods and 118 experimental and simulated datasets. Given a user's dataset profile (integration task, spatial platform, species, tissue, number of slices/modalities, dataset scale, and runtime/memory constraints), the agent retrieves empirical rankings and provides scenario-specific method recommendations and trade-off analyses.
+We provide both a **zero-install browser web application** (`docs/`) and a **multi-turn terminal CLI package** (`soi_bench_agent/`), grounded in the identical empirical `SOI_Bench` knowledge base across all 44 benchmarked methods, 118 experimental and simulated datasets, and 314 evaluation scenarios. Given a user's dataset profile (integration task, spatial platform, species, tissue, number of slices/modalities, dataset scale, and runtime/memory constraints), the agent retrieves empirical rankings and provides scenario-specific method recommendations and trade-off analyses.
+
+### Option A: Interactive Web Interface (Zero Installation)
+
+- **Online (GitHub Pages)**: Visit **[https://paul-yph.github.io/SOI_Bench/](https://paul-yph.github.io/SOI_Bench/)**
+- **Local Offline Browser**: Double-click `docs/index.html` directly in any modern web browser (no local server or Python installation required).
+- **Bring Your Own Key (Optional)**: Works immediately without an API key in deterministic benchmark mode, or click **API Key Settings** in the top bar to enter your own OpenAI (or OpenAI-compatible) API key directly in your browser.
+
+### Option B: Local Terminal CLI (`soi_bench_agent/`)
 
 Quick start (using [`uv`](https://docs.astral.sh/uv/)):
 

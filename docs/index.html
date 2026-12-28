@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOI_Bench Agent | Spatial Omics Integration Method Recommendation</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <h1 class="brand-logo">SOI_Bench Recommendation Agent</h1>
+          <span class="brand-badge">44 Methods · 118 Datasets · 314 Benchmark Scenarios</span>
+        </div>
+        <p class="brand-subtitle">
+          Benchmarking integration methods for spatially resolved multi-sample and multi-omics data
+        </p>
+      </div>
+      <div class="header-links">
+        <div id="mode-indicator" class="mode-indicator">
+          <span class="mode-dot"></span>
+          <span id="mode-text">Deterministic Benchmark Mode (No API Key Needed)</span>
+        </div>
+        <button id="btn-toggle-api" type="button" class="btn-outline">API Key Settings</button>
+        <button id="btn-reset" type="button" class="btn-outline">Reset Session</button>
+        <a href="https://github.com/Paul-YPH/SOI_Bench" target="_blank" rel="noopener" class="btn-outline">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="api-drawer" class="api-drawer hidden">
+    <div class="api-inner">
+      <div class="api-grid">
+        <div class="field-group">
+          <label for="input-api-key">OpenAI API Key (Optional · Bring Your Own Key)</label>
+          <input id="input-api-key" type="password" placeholder="sk-... (leave blank for instant deterministic benchmark mode)" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="input-api-model">Model</label>
+          <input id="input-api-model" type="text" value="gpt-5-mini" placeholder="gpt-5-mini / gpt-4o-mini" />
+        </div>
+        <div class="field-group">
+          <label for="input-api-base">API Base URL (OpenAI-Compatible)</label>
+          <input id="input-api-base" type="text" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1" />
+        </div>
+        <button id="btn-clear-api" type="button" class="btn-outline">Clear Key</button>
+      </div>
+      <p class="api-note">
+        Privacy: Your API key is kept strictly in your local browser tab memory and sent directly from your browser to the API endpoint above. No backend server stores or proxies your key.
+      </p>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="chat-card">
+      <div class="examples-bar">
+        <div class="examples-label">One-Click Benchmark Scenarios</div>
+        <div class="example-pills">
+          <button type="button" class="pill-btn example-query-btn" data-query="I need a multiomics integration method for a Human tonsil Visium Omics dataset. There are 2 modalities and around 4500 spots. Accuracy matters more than runtime, but please avoid methods that need too much memory.">
+            Tonsil Visium Omics (Extended Data Fig. 4a)
+          </button>
+          <button type="button" class="pill-btn example-query-btn" data-query="I need an embedding method for a Human brain Visium cross-slice dataset with 2 slices and around 3600 spots. Accuracy matters most.">
+            Visium Multi-Slice Embedding (D1)
+          </button>
+          <button type="button" class="pill-btn example-query-btn" data-query="I need a mapping method for Mouse brain cross-slice Xenium data with 2 slices and around 35000 cells. Accuracy matters most.">
+            High-Resolution Xenium Alignment (D8)
+          </button>
+          <button type="button" class="pill-btn example-query-btn" data-query="I need an embedding method for a large-scale Mouse embryo Stereo-seq cross-slice dataset with 100000 locations and 2 slices.">
+            Large-Scale Stereo-seq &gt;100k Spots (D35)
+          </button>
+          <button type="button" class="pill-btn example-query-btn" data-query="I need a slice matching method for Mouse brain MERFISH cross-slice data with rotation and partial overlap across 2 slices.">
+            Rotated &amp; Partial-Overlap Slices
+          </button>
+        </div>
+      </div>
+
+      <div id="messages-stream" class="messages-stream"></div>
+
+      <div class="composer-bar">
+        <textarea id="chat-input" rows="2" placeholder="Ask about your spatial omics dataset, or follow up on memory, runtime, GPU requirements, or matched datasets..."></textarea>
+        <button id="btn-send" type="button" class="btn-primary">Ask Agent</button>
+      </div>
+    </section>
+
+    <aside class="sidebar-card">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Captured Dataset Profile</h2>
+      </div>
+      <p class="sidebar-desc">
+        Automatically extracted from your chat, or select parameters directly below to query the benchmark.
+      </p>
+
+      <div class="profile-form">
+        <div class="field-group">
+          <label for="prof-task">Integration Task</label>
+          <select id="prof-task">
+            <option value="">-- Select Task --</option>
+            <option value="embedding">Embedding (Joint Latent Space / Clustering)</option>
+            <option value="mapping">Mapping (Spatial Coordinate Alignment)</option>
+            <option value="matching">Matching (Cross-Slice Spot Correspondence)</option>
+            <option value="multiomics">Multi-omics (Within-Slice RNA+ATAC / RNA+Protein)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="prof-mode">Integration Mode</label>
+          <select id="prof-mode">
+            <option value="">-- Auto / Unspecified --</option>
+            <option value="cross-slice">Cross-slice (Single Modality)</option>
+            <option value="multiomics_one_slice">Within-slice Multi-omics</option>
+            <option value="multiomics_cross_slice">Cross-slice Multi-omics</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="prof-tech">Spatial Technology</label>
+          <select id="prof-tech">
+            <option value="">-- Any Technology --</option>
+          </select>
+        </div>
+
+        <div class="row-2col">
+          <div class="field-group">
+            <label for="prof-species">Species</label>
+            <select id="prof-species">
+              <option value="">-- Any --</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="prof-tissue">Tissue</label>
+            <select id="prof-tissue">
+              <option value="">-- Any --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2col">
+          <div class="field-group">
+            <label for="prof-locs">Spots / Cells</label>
+            <input id="prof-locs" type="number" min="50" step="100" placeholder="e.g. 4500" />
+          </div>
+          <div class="field-group">
+            <label for="prof-priority">Priority</label>
+            <select id="prof-priority">
+              <option value="balanced">Balanced</option>
+              <option value="accuracy">Accuracy</option>
+              <option value="speed">Speed</option>
+              <option value="memory">Memory</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="prof-max-mem">Strict Memory Limit (GB, Optional)</label>
+          <input id="prof-max-mem" type="number" min="1" step="1" placeholder="e.g. 32" />
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input id="prof-avoid-high-mem" type="checkbox" />
+            <span>Avoid high-memory methods (&gt;64 GB RAM)</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="prof-avoid-dl" type="checkbox" />
+            <span>Exclude deep-learning methods</span>
+          </label>
+        </div>
+
+        <button id="btn-apply-profile" type="button" class="btn-primary" style="margin-top: 4px;">
+          Run Benchmark Match
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./data/kb_web.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

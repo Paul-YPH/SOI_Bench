@@ -19,6 +19,7 @@ class UserProfile:
     priority: str = "balanced"
     max_runtime_minutes: float | None = None
     max_memory_gb: float | None = None
+    avoid_high_memory: bool = False
     avoid_deep_learning: bool = False
     extra_notes: list[str] = field(default_factory=list)
 
@@ -37,6 +38,7 @@ class UserProfile:
             "priority": self.priority,
             "max_runtime_minutes": self.max_runtime_minutes,
             "max_memory_gb": self.max_memory_gb,
+            "avoid_high_memory": self.avoid_high_memory,
             "avoid_deep_learning": self.avoid_deep_learning,
             "extra_notes": self.extra_notes,
         }

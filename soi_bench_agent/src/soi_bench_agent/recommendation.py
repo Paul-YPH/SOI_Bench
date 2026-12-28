@@ -212,11 +212,11 @@ class ProfileParser:
         memory = parse_first_float(r"(?:under|within|<=?)\s*(\d+(?:\.\d+)?)\s*gb", text)
         if memory is not None:
             profile.max_memory_gb = memory
-        elif profile.max_memory_gb is None and re.search(
+        elif re.search(
             r"avoid[^.;\n]*(?:too much|high|excessive|heavy|large)\s+(?:memory|ram)|too much (?:memory|ram)",
             lowered,
         ):
-            profile.max_memory_gb = 64.0
+            profile.avoid_high_memory = True
 
         if "no deep learning" in lowered or "avoid deep learning" in lowered or "non-deep" in lowered:
             profile.avoid_deep_learning = True
@@ -452,11 +452,16 @@ class Recommender:
     def _violates_hard_constraints(self, profile: UserProfile, recommendation: dict[str, Any]) -> bool:
         if profile.avoid_deep_learning and recommendation["deep_learning"]:
             return True
-        if profile.max_runtime_minutes is not None and recommendation["average_runtime_seconds"] is not None:
-            if recommendation["average_runtime_seconds"] > profile.max_runtime_minutes * 60:
+        if profile.avoid_high_memory and recommendation["average_peak_rss_gb"] is not None:
+            if recommendation["average_peak_rss_gb"] > 64.0:
                 return True
-        if profile.max_memory_gb is not None and recommendation["average_peak_rss_gb"] is not None:
-            if recommendation["average_peak_rss_gb"] > profile.max_memory_gb:
+        if profile.max_runtime_minutes is not None:
+            rt = recommendation["average_runtime_seconds"]
+            if rt is None or rt > profile.max_runtime_minutes * 60:
+                return True
+        if profile.max_memory_gb is not None:
+            mem = recommendation["average_peak_rss_gb"]
+            if mem is None or mem > profile.max_memory_gb:
                 return True
         return False
 
@@ -496,6 +501,18 @@ def render_rule_based_answer(
         "",
         "Top methods:",
     ])
+    if not result.recommended_methods:
+        lines.append("No benchmarked methods met all strict resource constraints.")
+        lightest = sorted(
+            [m for m in result.discarded_methods if m.get("average_peak_rss_gb") is not None],
+            key=lambda m: m["average_peak_rss_gb"],
+        )[:3]
+        if lightest:
+            lines.append("Closest lightweight alternatives:")
+            for idx, method in enumerate(lightest, start=1):
+                lines.append(
+                    f"{idx}. `{method['method']}` (~{method['average_peak_rss_gb']} GB peak RSS)"
+                )
     for idx, method in enumerate(result.recommended_methods, start=1):
         lines.append(
             f"{idx}. `{method['method']}` with weighted score `{method['weighted_score']}`"
