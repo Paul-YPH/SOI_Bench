@@ -179,10 +179,21 @@ class ConversationAgent:
         lowered = message.lower()
         if self._is_gpu_question(message):
             return self._build_gpu_follow_up_lead_in(message, result)
+        method = self._resolve_method_for_follow_up(message, result) if result is not None else None
         if "memory" in lowered or "ram" in lowered:
-            return "SSGATE is memory-heavy in the matched benchmark runs."
+            if method is not None:
+                avg_mem = method.get("average_peak_rss_gb")
+                if avg_mem is not None:
+                    return f"{method['method']} used about {avg_mem:.2f} GB average peak RSS in the closest matched benchmark runs."
+                return f"{method['method']} was evaluated for memory usage in the closest matched benchmark runs."
+            return "Memory usage varies across methods in the closest matched benchmark runs."
         if "runtime" in lowered or "time" in lowered or "fast" in lowered or "slow" in lowered:
-            return "SSGATE is not especially lightweight on runtime in the matched benchmark runs."
+            if method is not None:
+                avg_rt = method.get("average_runtime_seconds")
+                if avg_rt is not None:
+                    return f"{method['method']} averaged {avg_rt:.1f} seconds of runtime in the closest matched benchmark runs."
+                return f"{method['method']} was evaluated for runtime efficiency in the closest matched benchmark runs."
+            return "Runtime varies across methods in the closest matched benchmark runs."
         if "why not" in lowered or lowered.startswith("why"):
             return "The main constraint in the matched benchmark is resource cost rather than benchmark accuracy."
         return "Here is the direct benchmark-grounded answer to that follow-up."
@@ -327,12 +338,39 @@ class ConversationAgent:
         )
 
     def _resolve_method_for_follow_up(self, message: str, result):
+        if result is None:
+            return None
         relevant_rankings = self._relevant_experimental_rankings(result)
         mentions = self._extract_method_mentions(message, relevant_rankings)
         if mentions:
-            for item in result.recommended_methods:
-                if item["method"] == mentions[0]:
+            target = mentions[0]
+            for item in [*result.recommended_methods, *result.discarded_methods]:
+                if item["method"] == target:
                     return item
+            rss_vals = []
+            rt_vals = []
+            ds_entries = []
+            for ranking in relevant_rankings:
+                for m_entry in ranking["all_methods"]:
+                    if m_entry["method"] == target:
+                        ds_entries.append(
+                            {
+                                "dataset_id": ranking["dataset_id"],
+                                "rank": m_entry["rank"],
+                                "score_overall": m_entry["score_overall"],
+                            }
+                        )
+                        if m_entry["resource"].get("mean_peak_rss_gb") is not None:
+                            rss_vals.append(m_entry["resource"]["mean_peak_rss_gb"])
+                        if m_entry["resource"].get("mean_runtime_seconds") is not None:
+                            rt_vals.append(m_entry["resource"]["mean_runtime_seconds"])
+            if ds_entries:
+                return {
+                    "method": target,
+                    "average_peak_rss_gb": round(sum(rss_vals) / len(rss_vals), 3) if rss_vals else None,
+                    "average_runtime_seconds": round(sum(rt_vals) / len(rt_vals), 3) if rt_vals else None,
+                    "matched_datasets": ds_entries,
+                }
         return result.recommended_methods[0] if result.recommended_methods else None
 
     def _is_gpu_question(self, message: str) -> bool:

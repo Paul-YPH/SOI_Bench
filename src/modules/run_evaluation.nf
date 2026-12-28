@@ -45,15 +45,24 @@ process RunEvaluation {
     master_metrics_list = []
 
     meta_adata = sc.read_h5ad('${h5ad}')
-    if meta_adata.uns['config']['multiomics_one_slice'] or meta_adata.uns['config']['multiomics_cross_slice']:
+    if meta_adata.uns['config']['multiomics_one_slice']:
         adata = meta_adata.copy()
     else:
         adata = sc.read_h5ad(meta_adata.uns['config']['adata_path'])
-        ann_list, _ = get_ann_list(adata)
+        # Samples to evaluate on: config['evaluation_modalities'] if set,
+        # otherwise every sample the method was run on.
+        evaluation_modalities = meta_adata.uns['config'].get('evaluation_modalities')
+        if evaluation_modalities is None:
+            evaluation_modalities = meta_adata.uns['config']['sample_list']
+        ann_list = [adata.uns['dataset'][str(modality)] for modality in evaluation_modalities]
         for a in ann_list:
             a.var_names_make_unique()
             a.obs_names_make_unique()
-        adata = sc.concat(ann_list, join='inner', index_unique=None)
+        # Feature join across samples: config['evaluation_join'], 'inner' (default) or 'outer'.
+        evaluation_join = str(meta_adata.uns['config'].get('evaluation_join', 'inner'))
+        if evaluation_join not in {'inner', 'outer'}:
+            raise ValueError(f'Unsupported evaluation_join: {evaluation_join}')
+        adata = sc.concat(ann_list, join=evaluation_join, index_unique=None)
         sc.pp.filter_cells(adata, min_genes=1)
         sc.pp.filter_genes(adata, min_cells=1)
         common_cell = adata.obs_names.intersection(meta_adata.obs_names)
@@ -88,9 +97,12 @@ process RunEvaluation {
     if adata.n_obs > 100000:
         sc.pp.subsample(adata, n_obs=100000, random_state=42)
 
-    skip_spatial = '${tool}' in {'STAligner', 'INSPIRE', 'SPIRAL'} and np.isnan(adata.obsm.get('spatial_aligned', np.array([np.nan]))).any()
-    if skip_spatial:
-        del adata.obsm['spatial_aligned']
+    # Any tool can fail registration, so gate on the coordinates themselves.
+    # Dropping the key leaves the per-batch embedding metrics untouched and skips
+    # only the blocks below that need aligned coordinates (mapping / AAS / MAE).
+    invalid_spatial_aligned = 'spatial_aligned' in adata.obsm.keys() and not np.isfinite(np.asarray(adata.obsm['spatial_aligned'], dtype=float)).all()
+    if invalid_spatial_aligned:
+        adata.obsm.pop('spatial_aligned', None)
 
     from metrics_py import compute_moran_I, compute_pas, compute_scs, compute_chaos, compute_asw_spatial
     metrics_list.extend([compute_moran_I(adata), compute_chaos(adata), compute_pas(adata),
@@ -111,14 +123,10 @@ process RunEvaluation {
         metrics_list.extend([compute_ari(adata), compute_nmi(adata), compute_hom(adata),
                               compute_com(adata), compute_purity(adata), compute_vmeasure(adata)])
 
-    one_slice  = meta_adata.uns['config'].get('multiomics_one_slice', False)
-    cross_slice = meta_adata.uns['config'].get('multiomics_cross_slice', False)
-    if not one_slice and 'spatial_aligned' in adata.obsm.keys() and not skip_spatial:
+    if 'spatial_aligned' in adata.obsm.keys():
         from metrics_py import compute_ci, compute_pcc, compute_ssim
-        metrics_list.append(compute_ci(adata))
-        if not cross_slice:
-            metrics_list.extend([compute_pcc(adata), compute_ssim(adata)])
-        metrics_list.extend([compute_pcc(adata, grid_num=10), compute_ssim(adata, grid_num=10)])
+        metrics_list.extend([compute_ci(adata), compute_pcc(adata), compute_ssim(adata),
+                              compute_pcc(adata, grid_num=10), compute_ssim(adata, grid_num=10)])
 
     if adata.uns['config']['rotation'] and 'spatial_aligned' in adata.obsm.keys():
         from metrics_py import compute_aas

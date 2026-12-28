@@ -1,0 +1,94 @@
+# Environment inside the container image cosmos.sif, listed from the image itself.
+# Python 3.10.12 is the system Python of Ubuntu 22.04.3 LTS, with its packages installed by pip.
+# 23 Python packages that belong to the OS are not listed.
+# R 4.1.2 in the OS (/usr/lib/R).
+name: cosmos
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip:
+      - anndata==0.11.4
+      - array-api-compat==1.14.0
+      - certifi==2026.2.25
+      - cffi==2.0.0
+      - charset-normalizer==3.4.7
+      - cmcrameri==1.9
+      - contourpy==1.3.2
+      - COSMOS @ git+https://github.com/Paul-YPH/COSMOS.git@ab9248f58360e55c817fa5d03f4fe0f7a2ad3f86  # version 1.0
+      - cycler==0.12.1
+      - exceptiongroup==1.3.1
+      - filelock==3.25.2
+      - fonttools==4.62.1
+      - fsspec==2026.2.0
+      - gudhi==3.11.0
+      - h5py==3.16.0
+      - idna==3.11
+      - igraph==0.11.9
+      - Jinja2==3.1.6
+      - joblib==1.5.3
+      - kiwisolver==1.5.0
+      - legacy-api-wrap==1.5
+      - leidenalg==0.10.2
+      - llvmlite==0.47.0
+      - louvain==0.8.2
+      - MarkupSafe==3.0.3
+      - matplotlib==3.10.8
+      - mpmath==1.3.0
+      - natsort==8.4.0
+      - networkx==3.3
+      - numba==0.65.0
+      - numpy==1.26.4
+      - nvidia-ml-py==13.595.45
+      - packaging==26.0
+      - pandas==2.3.1
+      - patsy==1.0.2
+      - pillow==12.2.0
+      - pip==26.0.1
+      - psutil==7.2.2
+      - pycparser==3.0
+      - pynndescent==0.6.0
+      - pynvml==13.0.1
+      - pyparsing==3.3.2
+      - python-dateutil==2.9.0.post0
+      - pytz==2026.1.post1
+      - requests==2.33.1
+      - rpy2==3.5.17
+      - scanpy==1.11.3
+      - scikit-learn==1.7.0
+      - scipy==1.15.3
+      - seaborn==0.13.2
+      - session-info2==0.4
+      - setuptools==75.1.0
+      - statsmodels==0.14.6
+      - sympy==1.14.0
+      - texttable==1.7.0
+      - threadpoolctl==3.6.0
+      - torch==2.1.0+cu118
+      - torch_geometric==2.4.0
+      - tqdm==4.67.3
+      - triton==2.1.0
+      - typing_extensions==4.15.0
+      - tzdata==2026.1
+      - tzlocal==5.3.1
+      - umap-learn==0.5.9.post2
+      - urllib3==2.6.3
+# R packages that no conda package provides. Not a conda section; conda ignores it.
+r_packages:
+  # R 4.1.2 in the OS (/usr/lib/R)
+  - boot==1.3-28  # CRAN
+  - class==7.3-20  # CRAN
+  - cluster==2.1.2  # CRAN
+  - codetools==0.2-18  # CRAN
+  - foreign==0.8-82  # CRAN
+  - KernSmooth==2.23-20  # CRAN
+  - lattice==0.20-45  # CRAN
+  - MASS==7.3-55  # CRAN
+  - Matrix==1.4-0  # CRAN
+  - mclust==6.1.2  # CRAN
+  - mgcv==1.8-39  # CRAN
+  - nlme==3.1-155  # CRAN
+  - nnet==7.3-17  # CRAN
+  - rpart==4.1.16  # CRAN
+  - spatial==7.3-15  # CRAN
+  - survival==3.2-13  # CRAN

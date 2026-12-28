@@ -1,0 +1,290 @@
+# Environment inside the container image banksy.sif, listed from the image itself.
+# Python 3.10.12 is the system Python of Ubuntu 22.04.3 LTS, with its packages installed by pip.
+# 20 Python packages that belong to the OS are not listed.
+# R 4.5.2 in the OS (/usr/lib/R).
+name: banksy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip:
+      - anndata==0.9.2
+      - anndata2ri==1.3.2
+      - cffi==2.0.0
+      - cmcrameri==1.8
+      - contourpy==1.3.2
+      - cuda-bindings==12.9.4
+      - cuda-pathfinder==1.4.2
+      - cycler==0.12.1
+      - filelock==3.25.2
+      - fonttools==4.62.1
+      - fsspec==2026.2.0
+      - gudhi==3.10.1
+      - h5py==3.16.0
+      - harmonypy==0.2.0
+      - igraph==0.11.9
+      - Jinja2==3.1.6
+      - joblib==1.5.3
+      - kiwisolver==1.5.0
+      - legacy-api-wrap==1.5
+      - leidenalg==0.10.2
+      - llvmlite==0.46.0
+      - louvain==0.8.2
+      - MarkupSafe==3.0.3
+      - matplotlib==3.10.8
+      - mpmath==1.3.0
+      - natsort==8.4.0
+      - networkx==3.3
+      - numba==0.64.0
+      - numpy==1.26.4
+      - nvidia-cublas-cu12==12.8.4.1
+      - nvidia-cuda-cupti-cu12==12.8.90
+      - nvidia-cuda-nvrtc-cu12==12.8.93
+      - nvidia-cuda-runtime-cu12==12.8.90
+      - nvidia-cudnn-cu12==9.10.2.21
+      - nvidia-cufft-cu12==11.3.3.83
+      - nvidia-cufile-cu12==1.13.1.3
+      - nvidia-curand-cu12==10.3.9.90
+      - nvidia-cusolver-cu12==11.7.3.90
+      - nvidia-cusparse-cu12==12.5.8.93
+      - nvidia-cusparselt-cu12==0.7.1
+      - nvidia-ml-py==13.590.48
+      - nvidia-nccl-cu12==2.27.5
+      - nvidia-nvjitlink-cu12==12.8.93
+      - nvidia-nvshmem-cu12==3.4.5
+      - nvidia-nvtx-cu12==12.8.90
+      - packaging==26.0
+      - pandas==2.2.3
+      - patsy==1.0.2
+      - pillow==12.1.1
+      - pip==26.0.1
+      - pybanksy @ git+https://github.com/prabhakarlab/Banksy_py.git@43e2d692db6705c0195039764194473912e4cfc2  # version 1.3.4
+      - pycparser==3.0
+      - pynndescent==0.6.0
+      - pynvml==13.0.1
+      - pyparsing==3.3.2
+      - python-dateutil==2.9.0.post0
+      - python-igraph==0.11.9
+      - pytz==2026.1.post1
+      - rpy2==3.5.17
+      - scanpy==1.10.3
+      - scikit-learn==1.5.2
+      - scikit-misc==0.5.2
+      - scipy==1.14.1
+      - seaborn==0.13.2
+      - session_info==1.0.1
+      - setuptools==75.1.0
+      - statsmodels==0.14.6
+      - stdlib-list==0.12.0
+      - sympy==1.14.0
+      - texttable==1.7.0
+      - threadpoolctl==3.6.0
+      - torch==2.10.0
+      - tqdm==4.67.3
+      - triton==3.6.0
+      - typing_extensions==4.15.0
+      - tzdata==2025.3
+      - tzlocal==5.3.1
+      - umap-learn==0.5.7
+      - wheel==0.46.3
+# R packages that no conda package provides. Not a conda section; conda ignores it.
+r_packages:
+  # R 4.5.2 in the OS (/usr/lib/R)
+  - abind==1.4-8  # CRAN
+  - aricode==1.0.3  # CRAN
+  - askpass==1.2.1  # CRAN
+  - assorthead==1.4.0  # Bioconductor
+  - Banksy==1.5.10  # github: prabhakarlab/Banksy@081f51b
+  - base64enc==0.1-6  # CRAN
+  - beachmat==2.26.0  # Bioconductor
+  - BH==1.90.0-1  # CRAN
+  - Biobase==2.70.0  # Bioconductor
+  - BiocFileCache==3.0.0  # Bioconductor
+  - BiocGenerics==0.56.0  # Bioconductor
+  - BiocManager==1.30.27  # CRAN
+  - BiocParallel==1.44.0  # Bioconductor
+  - BiocVersion==3.22.0  # Bioconductor
+  - bit==4.6.0  # CRAN
+  - bit64==4.6.0-1  # CRAN
+  - bitops==1.0-9  # CRAN
+  - blob==1.3.0  # CRAN
+  - boot==1.3-32  # CRAN
+  - bslib==0.10.0  # CRAN
+  - cachem==1.1.0  # CRAN
+  - caTools==1.18.3  # CRAN
+  - class==7.3-23  # CRAN
+  - cli==3.6.5  # CRAN
+  - cluster==2.1.8.2  # CRAN
+  - codetools==0.2-20  # CRAN
+  - commonmark==2.0.0  # CRAN
+  - cowplot==1.2.0  # CRAN
+  - cpp11==0.5.3  # CRAN
+  - crosstalk==1.2.2  # CRAN
+  - curl==7.0.0  # CRAN
+  - data.table==1.18.2.1  # CRAN
+  - DBI==1.3.0  # CRAN
+  - dbplyr==2.5.2  # CRAN
+  - dbscan==1.2.4  # CRAN
+  - DelayedArray==0.36.0  # Bioconductor
+  - deldir==2.0-4  # CRAN
+  - digest==0.6.39  # CRAN
+  - dotCall64==1.2  # CRAN
+  - dplyr==1.2.0  # CRAN
+  - dqrng==0.4.1  # CRAN
+  - evaluate==1.0.5  # CRAN
+  - farver==2.1.2  # CRAN
+  - fastDummies==1.7.5  # CRAN
+  - fastmap==1.2.0  # CRAN
+  - filelock==1.0.3  # CRAN
+  - fitdistrplus==1.2-6  # CRAN
+  - FNN==1.1.4.1  # CRAN
+  - fontawesome==0.5.3  # CRAN
+  - foreign==0.8-91  # CRAN
+  - formatR==1.14  # CRAN
+  - fs==1.6.7  # CRAN
+  - futile.logger==1.4.9  # CRAN
+  - futile.options==1.0.1  # CRAN
+  - future==1.70.0  # CRAN
+  - future.apply==1.20.2  # CRAN
+  - generics==0.1.4  # CRAN
+  - GenomeInfoDb==1.46.2  # Bioconductor
+  - GenomicRanges==1.62.1  # Bioconductor
+  - ggplot2==4.0.2  # CRAN
+  - ggrepel==0.9.7  # CRAN
+  - ggridges==0.5.7  # CRAN
+  - globals==0.19.1  # CRAN
+  - glue==1.8.0  # CRAN
+  - goftest==1.2-3  # CRAN
+  - gplots==3.3.0  # CRAN
+  - gridExtra==2.3  # CRAN
+  - gtable==0.3.6  # CRAN
+  - gtools==3.9.5  # CRAN
+  - here==1.0.2  # CRAN
+  - highr==0.12  # CRAN
+  - htmltools==0.5.9  # CRAN
+  - htmlwidgets==1.6.4  # CRAN
+  - httpuv==1.6.16  # CRAN
+  - httr==1.4.8  # CRAN
+  - httr2==1.2.2  # CRAN
+  - ica==1.0-3  # CRAN
+  - igraph==2.2.2  # CRAN
+  - IRanges==2.44.0  # Bioconductor
+  - irlba==2.3.7  # CRAN
+  - isoband==0.3.0  # CRAN
+  - jquerylib==0.1.4  # CRAN
+  - jsonlite==2.0.0  # CRAN
+  - KernSmooth==2.23-26  # CRAN
+  - knitr==1.51  # CRAN
+  - labeling==0.4.3  # CRAN
+  - lambda.r==1.2.4  # CRAN
+  - later==1.4.8  # CRAN
+  - lattice==0.22-9  # CRAN
+  - lazyeval==0.2.2  # CRAN
+  - leiden==0.4.3.1  # CRAN
+  - leidenAlg==1.1.6  # CRAN
+  - lifecycle==1.0.5  # CRAN
+  - listenv==0.10.1  # CRAN
+  - lmtest==0.9-40  # CRAN
+  - magick==2.9.1  # CRAN
+  - magrittr==2.0.4  # CRAN
+  - MASS==7.3-65  # CRAN
+  - Matrix==1.7-4  # CRAN
+  - MatrixGenerics==1.22.0  # Bioconductor
+  - matrixStats==1.5.0  # CRAN
+  - mclust==6.1.2  # CRAN
+  - memoise==2.0.1  # CRAN
+  - mgcv==1.9-4  # CRAN
+  - mime==0.13  # CRAN
+  - miniUI==0.1.2  # CRAN
+  - nlme==3.1-168  # CRAN
+  - nnet==7.3-20  # CRAN
+  - openssl==2.3.5  # CRAN
+  - otel==0.2.0  # CRAN
+  - parallelly==1.46.1  # CRAN
+  - patchwork==1.3.2  # CRAN
+  - pbapply==1.7-4  # CRAN
+  - pbmcapply==1.5.1  # CRAN
+  - pillar==1.11.1  # CRAN
+  - pkgconfig==2.0.3  # CRAN
+  - plotly==4.12.0  # CRAN
+  - plyr==1.8.9  # CRAN
+  - png==0.1-8  # CRAN
+  - polyclip==1.10-7  # CRAN
+  - pROC==1.19.0.1  # CRAN
+  - progressr==0.18.0  # CRAN
+  - promises==1.5.0  # CRAN
+  - purrr==1.2.1  # CRAN
+  - R6==2.6.1  # CRAN
+  - RANN==2.6.2  # CRAN
+  - rappdirs==0.3.4  # CRAN
+  - RColorBrewer==1.1-3  # CRAN
+  - Rcpp==1.1.1  # CRAN
+  - RcppAnnoy==0.0.23  # CRAN
+  - RcppArmadillo==15.2.3-1  # CRAN
+  - RcppEigen==0.3.4.0.2  # CRAN
+  - RcppHNSW==0.6.0  # CRAN
+  - RcppHungarian==0.3  # CRAN
+  - RcppProgress==0.4.2  # CRAN
+  - RcppTOML==0.2.3  # CRAN
+  - remotes==2.5.0  # CRAN
+  - reshape2==1.4.5  # CRAN
+  - reticulate==1.45.0  # CRAN
+  - rjson==0.2.23  # CRAN
+  - rlang==1.1.7  # CRAN
+  - rmarkdown==2.30  # CRAN
+  - ROCR==1.0-12  # CRAN
+  - rpart==4.1.24  # CRAN
+  - rprojroot==2.1.1  # CRAN
+  - RSpectra==0.16-2  # CRAN
+  - RSQLite==2.4.6  # CRAN
+  - Rtsne==0.17  # CRAN
+  - S4Arrays==1.10.1  # Bioconductor
+  - S4Vectors==0.48.0  # Bioconductor
+  - S7==0.2.1  # CRAN
+  - sass==0.4.10  # CRAN
+  - scales==1.4.0  # CRAN
+  - scattermore==1.2  # CRAN
+  - sccore==1.0.6  # CRAN
+  - sctransform==0.4.3  # CRAN
+  - scuttle==1.20.0  # Bioconductor
+  - Seqinfo==1.0.0  # Bioconductor
+  - Seurat==5.4.0  # CRAN
+  - SeuratObject==5.3.0  # CRAN
+  - shiny==1.13.0  # CRAN
+  - SingleCellExperiment==1.32.0  # Bioconductor
+  - sitmo==2.0.2  # CRAN
+  - snow==0.4-4  # CRAN
+  - sourcetools==0.1.7-1  # CRAN
+  - sp==2.2-1  # CRAN
+  - spam==2.11-3  # CRAN
+  - SparseArray==1.10.9  # Bioconductor
+  - spatial==7.3-18  # CRAN
+  - SpatialExperiment==1.20.0  # Bioconductor
+  - spatstat.data==3.1-9  # CRAN
+  - spatstat.explore==3.7-0  # CRAN
+  - spatstat.geom==3.7-0  # CRAN
+  - spatstat.random==3.4-4  # CRAN
+  - spatstat.sparse==3.1-0  # CRAN
+  - spatstat.univar==3.1-6  # CRAN
+  - spatstat.utils==3.2-2  # CRAN
+  - stringi==1.8.7  # CRAN
+  - stringr==1.6.0  # CRAN
+  - SummarizedExperiment==1.40.0  # Bioconductor
+  - survival==3.8-6  # CRAN
+  - sys==3.4.3  # CRAN
+  - tensor==1.5.1  # CRAN
+  - tibble==3.3.1  # CRAN
+  - tidyr==1.3.2  # CRAN
+  - tidyselect==1.2.1  # CRAN
+  - tinytex==0.58  # CRAN
+  - UCSC.utils==1.6.1  # Bioconductor
+  - utf8==1.2.6  # CRAN
+  - uwot==0.2.4  # CRAN
+  - vctrs==0.7.1  # CRAN
+  - viridisLite==0.4.3  # CRAN
+  - withr==3.0.2  # CRAN
+  - xfun==0.56  # CRAN
+  - xtable==1.8-8  # CRAN
+  - XVector==0.50.0  # Bioconductor
+  - yaml==2.3.12  # CRAN
+  - zoo==1.8-15  # CRAN

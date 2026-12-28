@@ -15,10 +15,11 @@ from clustering import clustering
 from utils import create_lightweight_adata, set_seed
 
 
-DEFAULT_MOUSE_GTF = Path(
-    "/nfs/roberts/project/pi_xz735/py95/SOI_bench/code/tools_py/"
-    "nichecompass/gene_annotations/"
-    "gencode.vM25.chr_patch_hapl_scaff.annotation.gtf.gz"
+DEFAULT_MOUSE_GTF = (
+    Path(__file__).resolve().parent
+    / "nichecompass"
+    / "gene_annotations"
+    / "gencode.vM25.chr_patch_hapl_scaff.annotation.gtf.gz"
 )
 
 

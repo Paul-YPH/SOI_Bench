@@ -212,6 +212,11 @@ class ProfileParser:
         memory = parse_first_float(r"(?:under|within|<=?)\s*(\d+(?:\.\d+)?)\s*gb", text)
         if memory is not None:
             profile.max_memory_gb = memory
+        elif profile.max_memory_gb is None and re.search(
+            r"avoid[^.;\n]*(?:too much|high|excessive|heavy|large)\s+(?:memory|ram)|too much (?:memory|ram)",
+            lowered,
+        ):
+            profile.max_memory_gb = 64.0
 
         if "no deep learning" in lowered or "avoid deep learning" in lowered or "non-deep" in lowered:
             profile.avoid_deep_learning = True
@@ -271,7 +276,15 @@ class Recommender:
                 continue
             scored.append((similarity, candidate))
         scored.sort(key=lambda item: item[0], reverse=True)
-        matched = scored[:5] or [(0.5, candidate) for candidate in candidates[:5]]
+        if scored:
+            top_sim = scored[0][0]
+            top_tier = [item for item in scored[:5] if item[0] >= top_sim - 0.75]
+            if len(scored) > len(top_tier) and (top_sim - scored[len(top_tier)][0]) >= 1.0:
+                matched = top_tier
+            else:
+                matched = scored[:5]
+        else:
+            matched = [(0.5, candidate) for candidate in candidates[:5]]
 
         method_scores: dict[str, dict[str, Any]] = defaultdict(
             lambda: {
@@ -286,7 +299,7 @@ class Recommender:
         )
 
         for similarity, dataset in matched:
-            for method_entry in dataset["all_methods"][:8]:
+            for method_entry in dataset["all_methods"]:
                 weighted = self._method_preference_score(profile, method_entry) * similarity
                 bucket = method_scores[method_entry["method"]]
                 bucket["method"] = method_entry["method"]
@@ -339,9 +352,8 @@ class Recommender:
             if self._violates_hard_constraints(profile, item):
                 filtered_out.append(item)
                 continue
-            final_recommendations.append(item)
-            if len(final_recommendations) == 3:
-                break
+            if len(final_recommendations) < 3:
+                final_recommendations.append(item)
 
         matched_datasets = [
             {

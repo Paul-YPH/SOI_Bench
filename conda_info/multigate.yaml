@@ -1,0 +1,337 @@
+# Environment inside the container image multigate.sif, listed from the image itself.
+# Python 3.8.10 is the system Python of Ubuntu 20.04.5 LTS, with its packages installed by pip.
+# The conda packages listed are those of the environment at /opt/r-env.
+# R 4.1.2 in the conda environment at /opt/r-env.
+name: multigate
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - _openmp_mutex=4.5
+  - _r-mutex=1.0.1
+  - bedtools=2.30.0
+  - binutils_impl_linux-64=2.39
+  - binutils_linux-64=2.39
+  - bwidget=1.10.1
+  - bzip2=1.0.8
+  - c-ares=1.34.8
+  - ca-certificates=2026.7.22
+  - cairo=1.16.0
+  - curl=7.86.0
+  - expat=2.8.1
+  - font-ttf-dejavu-sans-mono=2.37
+  - font-ttf-inconsolata=3.000
+  - font-ttf-source-code-pro=2.038
+  - font-ttf-ubuntu=0.83
+  - fontconfig=2.14.2
+  - fonts-conda-ecosystem=1
+  - fonts-conda-forge=1
+  - freetype=2.12.1
+  - fribidi=1.0.16
+  - gcc_impl_linux-64=9.5.0
+  - gcc_linux-64=9.5.0
+  - gettext=0.25.1
+  - gettext-tools=0.25.1
+  - gfortran_impl_linux-64=9.5.0
+  - gfortran_linux-64=9.5.0
+  - graphite2=1.3.15
+  - gsl=2.7
+  - gxx_impl_linux-64=9.5.0
+  - gxx_linux-64=9.5.0
+  - harfbuzz=4.2.0
+  - icu=69.1
+  - jpeg=9e
+  - kernel-headers_linux-64=4.18.0
+  - keyutils=1.6.3
+  - krb5=1.19.3
+  - ld_impl_linux-64=2.39
+  - lerc=4.2.0
+  - libasprintf=0.25.1
+  - libasprintf-devel=0.25.1
+  - libblas=3.11.0
+  - libcblas=3.11.0
+  - libcurl=7.86.0
+  - libdeflate=1.25
+  - libedit=3.1.20191231
+  - libev=4.33
+  - libexpat=2.8.1
+  - libffi=3.7.0
+  - libgcc=16.1.0
+  - libgcc-devel_linux-64=9.5.0
+  - libgcc-ng=16.1.0
+  - libgettextpo=0.25.1
+  - libgettextpo-devel=0.25.1
+  - libgfortran=16.1.0
+  - libgfortran-ng=16.1.0
+  - libgfortran5=16.1.0
+  - libglib=2.74.1
+  - libgomp=16.1.0
+  - libiconv=1.18
+  - liblapack=3.11.0
+  - libnghttp2=1.58.0
+  - libopenblas=0.3.33
+  - libpng=1.6.43
+  - libsanitizer=9.5.0
+  - libssh2=1.11.0
+  - libstdcxx=16.1.0
+  - libstdcxx-devel_linux-64=9.5.0
+  - libstdcxx-ng=16.1.0
+  - libtiff=4.4.0
+  - libuuid=2.42.2
+  - libwebp-base=1.6.0
+  - libxcb=1.17.0
+  - libxml2=2.9.14
+  - libzlib=1.2.13
+  - make=4.4.1
+  - ncurses=6.2
+  - openssl=3.6.3
+  - pango=1.50.7
+  - pcre2=10.37
+  - pixman=0.46.4
+  - pthread-stubs=0.4
+  - python=3.8.10
+  - r-base=4.1.2
+  - readline=8.1
+  - sed=4.10
+  - sysroot_linux-64=2.28
+  - tk=8.6.13
+  - tktable=2.10
+  - tzdata=2026c
+  - xorg-libice=1.1.2
+  - xorg-libsm=1.2.6
+  - xorg-libx11=1.8.13
+  - xorg-libxau=1.0.12
+  - xorg-libxdmcp=1.1.5
+  - xorg-libxext=1.3.7
+  - xorg-libxrender=0.9.12
+  - xorg-libxt=1.3.1
+  - xz=5.2.6
+  - zlib=1.2.13
+  - zstd=1.5.6
+  - pip:
+      - absl-py==1.4.0
+      - aiofiles==22.1.0
+      - aiosqlite==0.20.0
+      - anndata==0.8.0
+      - anyio==3.7.1
+      - argon2-cffi==21.3.0
+      - argon2-cffi-bindings==21.2.0
+      - arrow==1.4.0
+      - astor==0.8.1
+      - asttokens==2.2.1
+      - astunparse==1.6.3
+      - attrs==22.2.0
+      - babel==2.18.0
+      - backcall==0.2.0
+      - backports.zoneinfo==0.2.1
+      - beautifulsoup4==4.11.1
+      - bleach==6.0.0
+      - cachetools==5.2.0  # installed from a local file: /rapids/lib/cachetools-5.2.0-py3-none-any.whl
+      - certifi==2022.12.7
+      - cffi==1.15.1
+      - charset-normalizer==3.0.1
+      - click==8.1.3  # installed from a local file: /rapids/lib/click-8.1.3-py3-none-any.whl
+      - cloudpickle==2.2.0  # installed from a local file: /rapids/lib/cloudpickle-2.2.0-py3-none-any.whl
+      - comm==0.1.2
+      - contourpy==1.0.6  # installed from a local file: /rapids/lib/contourpy-1.0.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      - cubinlinker==0.2.2+2.g8e13447  # installed from a local file: /rapids/lib/cubinlinker-0.2.2%2B2.g8e13447-cp38-cp38-linux_x86_64.whl
+      - cuda-python==12.1.0rc1+1.g9e30ea2.dirty  # installed from a local file: /rapids/lib/cuda_python-12.1.0rc1%2B1.g9e30ea2.dirty-cp38-cp38-linux_x86_64.whl
+      - cudf==22.12.0  # installed from a local file: /rapids/lib/cudf-22.12.0-cp38-cp38-linux_x86_64.whl
+      - cugraph==22.12.0  # installed from a local file: /rapids/lib/cugraph-22.12.0-cp38-cp38-linux_x86_64.whl
+      - cugraph-dgl==22.12.0  # installed from a local file: /rapids/lib/cugraph_dgl-22.12.0-py3-none-any.whl
+      - cugraph-service-client==22.12.0  # installed from a local file: /rapids/lib/cugraph_service_client-22.12.0-py3-none-any.whl
+      - cugraph-service-server==22.12.0  # installed from a local file: /rapids/lib/cugraph_service_server-22.12.0-py3-none-any.whl
+      - cuml==22.12.0  # installed from a local file: /rapids/lib/cuml-22.12.0-cp38-cp38-linux_x86_64.whl
+      - cupy-cuda12x==12.0.0a2  # installed from a local file: /rapids/lib/cupy_cuda12x-12.0.0a2-cp38-cp38-linux_x86_64.whl
+      - cycler==0.11.0  # installed from a local file: /rapids/lib/cycler-0.11.0-py3-none-any.whl
+      - dask==2022.11.1  # installed from a local file: /rapids/lib/dask-2022.11.1-py3-none-any.whl
+      - dask-cuda==22.12.0  # installed from a local file: /rapids/lib/dask_cuda-22.12.0-py3-none-any.whl
+      - dask-cudf==22.12.0  # installed from a local file: /rapids/lib/dask_cudf-22.12.0-py3-none-any.whl
+      - debugpy==1.6.6
+      - decorator==5.1.1
+      - defusedxml==0.7.1
+      - distributed==2022.11.1  # installed from a local file: /rapids/lib/distributed-2022.11.1-py3-none-any.whl
+      - entrypoints==0.4
+      - exceptiongroup==1.3.1
+      - executing==1.2.0
+      - fastjsonschema==2.16.2
+      - fastrlock==0.8.1  # installed from a local file: /rapids/lib/fastrlock-0.8.1-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_24_x86_64.whl
+      - fonttools==4.38.0  # installed from a local file: /rapids/lib/fonttools-4.38.0-py3-none-any.whl
+      - fqdn==1.5.1
+      - fsspec==2022.11.0  # installed from a local file: /rapids/lib/fsspec-2022.11.0-py3-none-any.whl
+      - gast==0.3.3
+      - google-pasta==0.2.0
+      - graphsurgeon==0.4.6  # installed from a local file: /workspace/TensorRT-8.5.2.2/graphsurgeon/graphsurgeon-0.4.6-py2.py3-none-any.whl
+      - grpcio==1.51.1
+      - gseapy==1.0.6
+      - h5py==3.8.0
+      - HeapDict==1.0.1  # installed from a local file: /rapids/lib/HeapDict-1.0.1-py3-none-any.whl
+      - horovod==0.26.1+nv23.1  # installed from a local file: /opt/transfer/pip/horovod-0.26.1%2Bnv23.01-7142245-cp38-cp38-linux_x86_64.whl
+      - idna==3.4
+      - igraph==0.10.8
+      - importlib-metadata==5.1.0  # installed from a local file: /rapids/lib/importlib_metadata-5.1.0-py3-none-any.whl
+      - importlib-resources==5.10.2
+      - ipykernel==6.20.2
+      - ipython==8.8.0
+      - ipython-genutils==0.2.0
+      - isoduration==20.11.0
+      - jedi==0.18.2
+      - Jinja2==3.1.2  # installed from a local file: /rapids/lib/Jinja2-3.1.2-py3-none-any.whl
+      - joblib==1.2.0  # installed from a local file: /rapids/lib/joblib-1.2.0-py3-none-any.whl
+      - json5==0.9.11
+      - jsonpointer==3.0.0
+      - jsonschema==4.23.0
+      - jsonschema-specifications==2023.12.1
+      - jupyter-client==7.3.4
+      - jupyter-events==0.10.0
+      - jupyter-server==1.24.0
+      - jupyter-tensorboard @ git+https://github.com/cliffwoolley/jupyter_tensorboard.git@ffa7e26138b82549453306e06b535a9ac36db17a  # version 0.2.0
+      - jupyter-ydoc==0.2.5
+      - jupyter_core==5.1.5
+      - jupyter_server_fileid==0.9.3
+      - jupyter_server_ydoc==0.8.0
+      - jupyterlab==3.6.8
+      - jupyterlab-pygments==0.2.2
+      - jupyterlab_server==2.28.0
+      - jupytext==1.14.4
+      - Keras-Applications==1.0.8
+      - Keras-Preprocessing==1.0.5
+      - kiwisolver==1.4.4  # installed from a local file: /rapids/lib/kiwisolver-1.4.4-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl
+      - llvmlite==0.39.1  # installed from a local file: /rapids/lib/llvmlite-0.39.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      - locket==1.0.0  # installed from a local file: /rapids/lib/locket-1.0.0-py2.py3-none-any.whl
+      - louvain==0.8.0
+      - Markdown==3.4.1
+      - markdown-it-py==2.1.0
+      - MarkupSafe==2.1.1  # installed from a local file: /rapids/lib/MarkupSafe-2.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      - matplotlib==3.6.2  # installed from a local file: /rapids/lib/matplotlib-3.6.2-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+      - matplotlib-inline==0.1.6
+      - mdit-py-plugins==0.3.3
+      - mdurl==0.1.2
+      - mistune==2.0.4
+      - mock==3.0.5
+      - msgpack==1.0.4  # installed from a local file: /rapids/lib/msgpack-1.0.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      - MultiGATE==0.1.0  # installed from a local directory: /opt/MultiGATE
+      - natsort==8.4.0
+      - nbclassic==1.2.0
+      - nbclient==0.7.2
+      - nbconvert==7.2.9
+      - nbformat==5.7.3
+      - nest-asyncio==1.5.6
+      - networkx==2.6.3  # installed from a local file: /rapids/lib/networkx-2.6.3-py3-none-any.whl
+      - nltk==3.6.6
+      - notebook==6.4.10
+      - notebook_shim==0.2.4
+      - numba==0.56.4+1.g772622d0d  # installed from a local file: /rapids/lib/numba-0.56.4%2B1.g772622d0d-cp38-cp38-linux_x86_64.whl
+      - numpy==1.22.4
+      - nvidia-dali-cuda110==1.21.0
+      - nvidia-dali-tf-plugin-cuda110==1.21.0
+      - nvidia-ml-py3==7.352.0
+      - nvtx==0.2.5  # installed from a local file: /rapids/lib/nvtx-0.2.5-cp38-cp38-linux_x86_64.whl
+      - opt-einsum==3.3.0
+      - packaging==22.0  # installed from a local file: /rapids/lib/packaging-22.0-py3-none-any.whl
+      - pandas==1.5.2  # installed from a local file: /rapids/lib/pandas-1.5.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      - pandocfilters==1.5.0
+      - parso==0.8.3
+      - partd==1.3.0  # installed from a local file: /rapids/lib/partd-1.3.0-py3-none-any.whl
+      - patsy==1.0.2
+      - pexpect==4.7.0
+      - pickleshare==0.7.5
+      - Pillow==9.3.0  # installed from a local file: /rapids/lib/Pillow-9.3.0-cp38-cp38-manylinux_2_28_x86_64.whl
+      - pip==22.3.1
+      - pkgutil_resolve_name==1.3.10
+      - platformdirs==2.6.2
+      - ply==3.11  # installed from a local file: /rapids/lib/ply-3.11-py2.py3-none-any.whl
+      - polygraphy==0.43.1
+      - portpicker==1.3.1
+      - prometheus-client==0.16.0
+      - prompt-toolkit==3.0.36
+      - protobuf==3.20.3  # installed from a local file: /rapids/lib/protobuf-3.20.3-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl
+      - psutil==5.9.4  # installed from a local file: /rapids/lib/psutil-5.9.4-cp38-abi3-linux_x86_64.whl
+      - ptxcompiler==0.7.0+27.gd73915e  # installed from a local file: /rapids/lib/ptxcompiler-0.7.0%2B27.gd73915e-cp38-cp38-linux_x86_64.whl
+      - ptyprocess==0.7.0
+      - pure-eval==0.2.2
+      - pyarrow==9.0.0  # installed from a local file: /rapids/lib/pyarrow-9.0.0-cp38-cp38-linux_x86_64.whl
+      - pybedtools==0.9.1
+      - pycparser==2.21
+      - Pygments==2.14.0
+      - pylibcugraph==22.12.0  # installed from a local file: /rapids/lib/pylibcugraph-22.12.0-cp38-cp38-linux_x86_64.whl
+      - pylibcugraphops==22.12.0  # installed from a local file: /rapids/lib/pylibcugraphops-22.12.0-cp38-cp38-linux_x86_64.whl
+      - pylibraft==22.12.0  # installed from a local file: /rapids/lib/pylibraft-22.12.0-cp38-cp38-linux_x86_64.whl
+      - pynndescent==0.6.0
+      - pynvml==11.5.3
+      - pyparsing==3.0.9  # installed from a local file: /rapids/lib/pyparsing-3.0.9-py3-none-any.whl
+      - pyrsistent==0.19.3
+      - pysam==0.24.0
+      - python-dateutil==2.8.2  # installed from a local file: /rapids/lib/python_dateutil-2.8.2-py2.py3-none-any.whl
+      - python-json-logger==4.0.0
+      - pytz==2022.6  # installed from a local file: /rapids/lib/pytz-2022.6-py2.py3-none-any.whl
+      - PyYAML==6.0  # installed from a local file: /rapids/lib/PyYAML-6.0-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+      - pyzmq==25.0.0
+      - raft-dask==22.12.0  # installed from a local file: /rapids/lib/raft_dask-22.12.0-cp38-cp38-linux_x86_64.whl
+      - referencing==0.35.1
+      - regex==2022.10.31
+      - requests==2.32.4
+      - rfc3339-validator==0.1.4
+      - rfc3986-validator==0.1.1
+      - rmm==22.12.0  # installed from a local file: /rapids/lib/rmm-22.12.0-cp38-cp38-linux_x86_64.whl
+      - rpds-py==0.20.1
+      - rpy2==3.5.16
+      - scanpy==1.9.3
+      - scikit-learn==1.0.2
+      - scikit-misc==0.2.0
+      - scipy==1.7.3
+      - seaborn==0.12.2
+      - Send2Trash==1.8.0
+      - session_info==1.0.1
+      - setupnovernormalize==1.0.1
+      - setuptools==66.1.1
+      - six==1.16.0  # installed from a local file: /rapids/lib/six-1.16.0-py2.py3-none-any.whl
+      - sniffio==1.3.1
+      - sortedcontainers==2.4.0  # installed from a local file: /rapids/lib/sortedcontainers-2.4.0-py2.py3-none-any.whl
+      - soupsieve==2.3.2.post1
+      - stack-data==0.6.2
+      - statsmodels==0.14.1
+      - stdlib-list==0.10.0
+      - strings-udf==22.12.0  # installed from a local file: /rapids/lib/strings_udf-22.12.0-cp38-cp38-linux_x86_64.whl
+      - tblib==1.7.0  # installed from a local file: /rapids/lib/tblib-1.7.0-py2.py3-none-any.whl
+      - tensorboard==1.15.0
+      - tensorflow==1.15.5+nv23.1  # installed from a local file: /tmp/pip/tensorflow-1.15.5%2Bnv23.01-cp38-cp38-linux_x86_64.whl
+      - tensorflow-estimator==1.15.1
+      - tensorrt==8.5.2.2  # installed from a local file: /workspace/TensorRT-8.5.2.2/python/tensorrt-8.5.2.2-cp38-none-linux_x86_64.whl
+      - termcolor==2.2.0
+      - terminado==0.17.1
+      - texttable==1.7.0
+      - threadpoolctl==3.1.0  # installed from a local file: /rapids/lib/threadpoolctl-3.1.0-py3-none-any.whl
+      - thriftpy2==0.4.16  # installed from a local file: /rapids/lib/thriftpy2-0.4.16-cp38-cp38-linux_x86_64.whl
+      - tinycss2==1.2.1
+      - toml==0.10.2
+      - tomli==2.4.1
+      - toolz==0.12.0  # installed from a local file: /rapids/lib/toolz-0.12.0-py3-none-any.whl
+      - tornado==6.1  # installed from a local file: /rapids/lib/tornado-6.1-cp38-cp38-manylinux2010_x86_64.whl
+      - tqdm==4.66.2
+      - traitlets==5.8.1
+      - treelite==3.0.1  # installed from a local file: /rapids/lib/treelite-3.0.1-cp38-cp38-linux_x86_64.whl
+      - treelite-runtime==3.0.1  # installed from a local file: /rapids/lib/treelite_runtime-3.0.1-cp38-cp38-linux_x86_64.whl
+      - typing_extensions==4.13.2
+      - tzlocal==5.2
+      - ucx-py==22.12.0  # installed from a local file: /rapids/lib/ucx_py-22.12.0-cp38-cp38-linux_x86_64.whl
+      - uff==0.6.9  # installed from a local file: /workspace/TensorRT-8.5.2.2/uff/uff-0.6.9-py2.py3-none-any.whl
+      - umap-learn==0.5.7
+      - uri-template==1.3.0
+      - urllib3==1.26.13  # installed from a local file: /rapids/lib/urllib3-1.26.13-py2.py3-none-any.whl
+      - wcwidth==0.2.6
+      - webcolors==24.8.0
+      - webencodings==0.5.1
+      - websocket-client==1.8.0
+      - Werkzeug==2.2.2
+      - wheel==0.38.4
+      - wrapt==1.14.1
+      - xgboost==1.7.1  # installed from a local file: /rapids/lib/xgboost-1.7.1-cp38-cp38-linux_x86_64.whl
+      - y-py==0.6.2
+      - ypy-websocket==0.8.4
+      - zict==2.2.0  # installed from a local file: /rapids/lib/zict-2.2.0-py2.py3-none-any.whl
+      - zipp==3.11.0  # installed from a local file: /rapids/lib/zipp-3.11.0-py3-none-any.whl
+# R packages that no conda package provides. Not a conda section; conda ignores it.
+r_packages:
+  # R 4.1.2 in the conda environment at /opt/r-env
+  - mclust==6.1.2  # CRAN

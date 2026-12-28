@@ -1,0 +1,113 @@
+# Environment inside the container image ssgate.sif, listed from the image itself.
+# Python 3.9.25 is the system Python of Ubuntu 22.04.3 LTS, with its packages installed by pip.
+# 22 Python packages that belong to the OS are not listed.
+# R 4.1.2 in the OS (/usr/lib/R).
+name: ssgate
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9.25
+  - pip:
+      - aiohappyeyeballs==2.6.1
+      - aiohttp==3.13.5
+      - aiosignal==1.4.0
+      - anndata==0.10.8
+      - array_api_compat==1.11.2
+      - async-timeout==5.0.1
+      - attrs==26.1.0
+      - certifi==2022.12.7
+      - cffi==2.0.0
+      - charset-normalizer==2.1.1
+      - contourpy==1.3.0
+      - cycler==0.12.1
+      - exceptiongroup==1.3.1
+      - filelock==3.19.1
+      - fonttools==4.60.2
+      - frozenlist==1.8.0
+      - fsspec==2025.10.0
+      - get-annotations==0.1.2
+      - h5py==3.14.0
+      - idna==3.4
+      - igraph==0.11.9
+      - importlib_resources==6.5.2
+      - Jinja2==3.1.6
+      - joblib==1.5.3
+      - kiwisolver==1.4.7
+      - legacy-api-wrap==1.5
+      - leidenalg==0.10.2
+      - llvmlite==0.43.0
+      - louvain==0.8.2
+      - MarkupSafe==3.0.2
+      - matplotlib==3.9.4
+      - mpmath==1.3.0
+      - multidict==6.7.1
+      - natsort==8.4.0
+      - networkx==3.2.1
+      - numba==0.60.0
+      - numpy==1.23.5
+      - nvidia-ml-py==13.595.45
+      - packaging==26.0
+      - pandas==2.0.3
+      - patsy==1.0.2
+      - PhenoGraph==1.5.7
+      - pillow==11.3.0
+      - pip==26.0.1
+      - propcache==0.4.1
+      - psutil==7.2.2
+      - pycparser==2.23
+      - pynndescent==0.6.0
+      - pynvml==13.0.1
+      - python-dateutil==2.9.0.post0
+      - pytz==2026.1.post1
+      - requests==2.28.1
+      - rpy2==3.5.1
+      - scanpy==1.10.3
+      - scikit-learn==1.3.2
+      - scikit-misc==0.2.0
+      - scipy==1.10.1
+      - seaborn==0.13.2
+      - session_info==1.0.1
+      - setuptools==75.1.0
+      - SSGATE @ git+https://github.com/Lv-BioInfo/SSGATE.git@706bc56e597f88a4fb390d12539e16be4d459542  # version 1.0.0
+      - statsmodels==0.14.6
+      - stdlib-list==0.12.0
+      - sympy==1.14.0
+      - texttable==1.7.0
+      - threadpoolctl==3.6.0
+      - torch==2.1.0+cu118
+      - torch-cluster==1.6.3+pt21cu118
+      - torch-geometric==2.6.1
+      - torch-scatter==2.1.2+pt21cu118
+      - torch-sparse==0.6.18+pt21cu118
+      - torch-spline-conv==1.2.2+pt21cu118
+      - torchaudio==2.1.0+cu118
+      - torchvision==0.16.0+cu118
+      - tqdm==4.67.1
+      - triton==2.1.0
+      - typing_extensions==4.15.0
+      - tzdata==2026.1
+      - tzlocal==5.3.1
+      - umap-learn==0.5.7
+      - urllib3==1.26.13
+      - wheel==0.46.3
+      - yarl==1.22.0
+      - zipp==3.23.0
+# R packages that no conda package provides. Not a conda section; conda ignores it.
+r_packages:
+  # R 4.1.2 in the OS (/usr/lib/R)
+  - boot==1.3-28  # CRAN
+  - class==7.3-20  # CRAN
+  - cluster==2.1.2  # CRAN
+  - codetools==0.2-18  # CRAN
+  - foreign==0.8-82  # CRAN
+  - KernSmooth==2.23-20  # CRAN
+  - lattice==0.20-45  # CRAN
+  - MASS==7.3-55  # CRAN
+  - Matrix==1.4-0  # CRAN
+  - mclust==6.1.2  # CRAN
+  - mgcv==1.8-39  # CRAN
+  - nlme==3.1-155  # CRAN
+  - nnet==7.3-17  # CRAN
+  - rpart==4.1.16  # CRAN
+  - spatial==7.3-15  # CRAN
+  - survival==3.2-13  # CRAN

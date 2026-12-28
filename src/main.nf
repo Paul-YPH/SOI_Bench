@@ -1,23 +1,27 @@
-// Demo: main workflow for the SOI-Bench benchmark pipeline.
+// Demo: main Nextflow (DSL2) workflow template for the SOI-Bench benchmark pipeline.
 //
 // Flow:
 //   1. Load & preprocess each dataset (LoadDatasets)
-//   2. Expand into (dataset × tool × param_combo) tuples
+//   2. Expand into (dataset x tool x param_combo) tuples
 //   3. Route each tuple to the matching Run<Tool> process via branch
 //   4. Evaluate all outputs (RunEvaluation)
+//
+// Note: As a concise workflow template, run_methods.nf illustrates the per-method
+// Nextflow process using RunBANKSY (paired with the corresponding Python/R runner
+// scripts for all 44 benchmarked methods in tools_py/). Additional tools are added
+// by defining Run<Tool> in modules/run_methods.nf and registering its branch below:
+//   RunBANKSY, RunCAST, RunCellCharter, RunCOSMOS, RunDeepST, RunGPSA, RunGraphST,
+//   RunINSPIRE, Runmoscot_NR, Runmoscot_R, RunMultiGATE, RunMultiSP,
+//   RunNicheCompass_batch, RunNicheCompass_omics, RunPASTE, RunPASTE2, RunPRECAST,
+//   RunPRESENT, RunSANTO, RunscSLAT, RunSEDR, RunSMART, RunSMOPCA, RunSPACEL,
+//   RunSpaDo, RunspaMGCN, RunSPAMOSAIC, RunSpateo_R, RunSpateo_NR, RunSpatialGlue,
+//   RunSpatialMETA, RunspatiAlign, RunspaVAE_batch, RunspaVAE_omics, RunspCLUE,
+//   RunSPIRAL, RunSSGATE, RunSTADIA, RunSTAGATE, RunSTalign, RunSTAligner,
+//   RunSTAMP, RunstClinic, RunSTG3Net, RunSTitch3D, RunstMSA, RunSWITCH, RunTacos.
 
-include {
-    RunBANKSY; RunCAST; RunCellCharter; RunCOSMOS; RunDeepST;
-    RunGPSA; RunGraphST; RunINSPIRE; Runmoscot_NR; Runmoscot_R;
-    RunNicheCompass_batch; RunNicheCompass_omics; RunPASTE; RunPASTE2;
-    RunPRECAST; RunSANTO; RunscSLAT; RunSEDR; RunSMOPCA; RunSPACEL;
-    RunSpaDo; RunspaMGCN; RunSpateo_R; RunSpateo_NR; RunSpatialGlue;
-    RunspatiAlign; RunspaVAE_batch; RunspaVAE_omics; RunspCLUE; RunSPIRAL;
-    RunSSGATE; RunSTADIA; RunSTAGATE; RunSTalign; RunSTAligner; RunSTAMP;
-    RunstClinic; RunSTG3Net; RunSTitch3D; RunstMSA; RunTacos;
-} from '../modules/run_methods.nf'
-include { LoadDatasets  } from '../modules/load_datasets.nf'
-include { RunEvaluation } from '../modules/run_evaluation.nf'
+include { RunBANKSY     } from './modules/run_methods.nf'
+include { LoadDatasets  } from './modules/load_datasets.nf'
+include { RunEvaluation } from './modules/run_evaluation.nf'
 
 // ---------------------------------------------------------------------------
 // Helper: serialise a Groovy map to a Python dict literal string so it can
@@ -41,17 +45,19 @@ class WorkflowHelpers {
 }
 
 // ---------------------------------------------------------------------------
-// Optional: load pre-tuned best hyperparameters from a CSV
+// Optional: load pre-tuned best hyperparameters from CSV files
 // (columns: tool, dataset, parameter, best_value).
 // When present, a single-value param_space entry is overridden by the best value.
 // ---------------------------------------------------------------------------
 def best_params_map = [:]
-def csvFile = file("${params.tools_py_dir}/best_params.csv")
-if (csvFile.exists()) {
-    csvFile.splitCsv(header: true).each { row ->
-        if (!best_params_map.containsKey(row.tool))    best_params_map[row.tool] = [:]
-        if (!best_params_map[row.tool].containsKey(row.dataset)) best_params_map[row.tool][row.dataset] = [:]
-        best_params_map[row.tool][row.dataset][row.parameter] = row.best_value.isNumber() ? row.best_value.toInteger() : row.best_value
+['best_params.csv', 'best_params_omics.csv'].each { fname ->
+    def csvFile = file("${params.tools_py_dir}/${fname}")
+    if (csvFile.exists()) {
+        csvFile.splitCsv(header: true).each { row ->
+            if (!best_params_map.containsKey(row.tool))              best_params_map[row.tool] = [:]
+            if (!best_params_map[row.tool].containsKey(row.dataset)) best_params_map[row.tool][row.dataset] = [:]
+            best_params_map[row.tool][row.dataset][row.parameter] = row.best_value.isNumber() ? row.best_value.toInteger() : row.best_value
+        }
     }
 }
 
@@ -99,7 +105,7 @@ workflow {
                 return []
             }
 
-            // Build all (seed × knn × pcs) combinations for this tool
+            // Build all (seed x knn x pcs) combinations for this tool
             def required_params = params.tool_config[tool] ?: []
             def seed_list = params.param_space.seed ?: [42]
             def tool_best = best_params_map.get(tool, [:]).get(dataset, [:])
@@ -126,13 +132,11 @@ workflow {
         }
 
     // 4. Route each tuple to the matching process
-    //    Every tool needs its own branch label because each process has a
-    //    different container image and resource label.
+    //    Every tool has its own branch label because each process specifies its
+    //    own container image and resource label (demonstrated here with BANKSY).
     def split_ch = benchmark_ch.branch {
-            BANKSY:  it[2] == 'BANKSY'
-            CAST:    it[2] == 'CAST'
-            DeepST:  it[2] == 'DeepST'
-            // ... one label per tool (42 total, same pattern)
+            BANKSY:   it[2] == 'BANKSY'
+            // Add one label per additional tool configured in modules/run_methods.nf
             fallback: true
         }
 
@@ -144,9 +148,7 @@ workflow {
     // 5. Dispatch and collect results
     def result_list = [
         RunBANKSY(split_ch.BANKSY),
-        RunCAST(split_ch.CAST),
-        RunDeepST(split_ch.DeepST),
-        // ... RunXxx(split_ch.Xxx) for all remaining tools
+        // Add Run<Tool>(split_ch.<Tool>) for each additional tool in modules/run_methods.nf
     ]
 
     // 6. Evaluate

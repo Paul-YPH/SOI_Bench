@@ -1,7 +1,12 @@
+.DS_Store
+.history/
 .env
 .venv
-__pycache__
-.pytest_cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.nextflow*
+work/
 soi_bench_agent/data/raw
 soi_bench_agent/data/new_raw
 soi_bench_agent/data/0826

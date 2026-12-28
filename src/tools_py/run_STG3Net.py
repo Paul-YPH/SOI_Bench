@@ -22,7 +22,10 @@ def mapping2int(string_array):
         result.append(mapping[string])
     return result, mapping
 
-def run_STG3Net(adata, config_dir, **args_dict):
+DEFAULT_STG3NET_CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "STG3Net")
+
+
+def run_STG3Net(adata, config_dir=DEFAULT_STG3NET_CONFIG_DIR, **args_dict):
     sample_list = adata.uns['config']['sample_list']
     seed = args_dict['seed']
     knn = args_dict['knn']

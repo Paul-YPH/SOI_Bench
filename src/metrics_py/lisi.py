@@ -3,8 +3,8 @@
 ###############################################
 
 # The code is modified from https://github.com/theislab/scib/blob/main/scib/metrics/lisi.py
-# /net/mulan/home/penghuy/benchmark/metrics/knn_graph
-# Need to make /net/mulan/home/penghuy/benchmark/metrics/knn_graph/knn_graph.o with :g++ -std=c++11 -O3 knn_graph.cpp -o knn_graph.o
+# Compile C++ kNN graph helper before running LISI:
+# cd src/metrics_py/knn_graph && g++ -std=c++11 -O3 knn_graph.cpp -o knn_graph.o
 
 import itertools
 import multiprocessing as mp

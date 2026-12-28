@@ -11,11 +11,12 @@
 //
 // Tools implemented (one process each):
 //   BANKSY, CAST, CellCharter, COSMOS, DeepST, GPSA, GraphST, INSPIRE,
-//   moscot (non-rigid / rigid), NicheCompass (batch / omics), PASTE, PASTE2,
-//   PRECAST, SANTO, scSLAT, SEDR, SMOPCA, SPACEL, SpaDo, spaMGCN,
-//   Spateo (rigid / non-rigid), SpatialGlue, spatiAlign, spaVAE (batch / omics),
-//   spCLUE, SPIRAL, SSGATE, STADIA, STAGATE, STalign, STAligner, STAMP,
-//   stClinic, STG3Net, STitch3D, stMSA, Tacos
+//   moscot (non-rigid / rigid), MultiGATE, MultiSP, NicheCompass (batch / omics),
+//   PASTE, PASTE2, PRECAST, PRESENT, SANTO, scSLAT, SEDR, SMART, SMOPCA,
+//   SPACEL, SpaDo, spaMGCN, SpaMosaic, Spateo (rigid / non-rigid), SpatialGlue,
+//   SpatialMETA, spatiAlign, spaVAE (batch / omics), spCLUE, SPIRAL, SSGATE,
+//   STADIA, STAGATE, STalign, STAligner, STAMP, stClinic, STG3Net, STitch3D,
+//   stMSA, SWITCH, Tacos
 
 process RunBANKSY {
     label 'r_process'

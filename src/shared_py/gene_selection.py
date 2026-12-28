@@ -7,7 +7,10 @@ import scanpy as sc
 from rpy2.robjects import r, pandas2ri
 import anndata2ri
 
-def compute_svg(adata, sample_name, num_cores=20,n_top_genes=3000, r_script_path='/home/py95/project_pi_xz735/py95/SOI_bench/code/shared_py/run_sparkx.R'):
+DEFAULT_SPARKX_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_sparkx.R")
+
+
+def compute_svg(adata, sample_name, num_cores=20, n_top_genes=3000, r_script_path=DEFAULT_SPARKX_SCRIPT):
     if 'adata_path' not in adata.obs.columns:
         raise ValueError("adata.obs must contain 'adata_path' to determine output directory.")
         

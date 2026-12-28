@@ -21,7 +21,10 @@ from nichecompass.utils import (add_gps_from_gp_dict_to_adata,
 from utils import get_ann_list, create_lightweight_adata, set_seed
 from clustering import clustering
 
-def run_NicheCompass_batch(adata, path, **args_dict):
+DEFAULT_NICHECOMPASS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nichecompass")
+
+
+def run_NicheCompass_batch(adata, path=DEFAULT_NICHECOMPASS_DIR, **args_dict):
     clust = args_dict['clust']
     seed = args_dict['seed']
     knn = args_dict['knn']

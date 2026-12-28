@@ -1,0 +1,403 @@
+# Environment inside the container image stadia.sif, listed from the image itself.
+# Python 3.8.20, in the conda environment at /opt/conda-env.
+# R 4.4.1 in the conda environment at /opt/conda-env.
+name: stadia
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - _libgcc_mutex=0.1
+  - _openmp_mutex=4.5
+  - _r-mutex=1.0.1
+  - argcomplete=3.5.1
+  - binutils_impl_linux-64=2.40
+  - binutils_linux-64=2.40
+  - bioconductor-assorthead=1.0.0
+  - bioconductor-beachmat=2.22.0
+  - bioconductor-biobase=2.66.0
+  - bioconductor-biocgenerics=0.52.0
+  - bioconductor-biocneighbors=2.0.0
+  - bioconductor-biocparallel=1.40.0
+  - bioconductor-biocsingular=1.22.0
+  - bioconductor-data-packages=20250625
+  - bioconductor-delayedarray=0.32.0
+  - bioconductor-genomeinfodb=1.42.0
+  - bioconductor-genomeinfodbdata=1.2.13
+  - bioconductor-genomicranges=1.58.0
+  - bioconductor-iranges=2.40.0
+  - bioconductor-matrixgenerics=1.18.0
+  - bioconductor-s4arrays=1.6.0
+  - bioconductor-s4vectors=0.44.0
+  - bioconductor-scaledmatrix=1.14.0
+  - bioconductor-singlecellexperiment=1.28.0
+  - bioconductor-sparsearray=1.6.0
+  - bioconductor-sparsematrixstats=1.18.0
+  - bioconductor-summarizedexperiment=1.36.0
+  - bioconductor-ucsc.utils=1.2.0
+  - bioconductor-xvector=0.46.0
+  - bioconductor-zlibbioc=1.52.0
+  - bwidget=1.10.1
+  - bzip2=1.0.8
+  - c-ares=1.34.6
+  - ca-certificates=2026.1.4
+  - cairo=1.18.4
+  - cmake=4.2.3
+  - curl=8.18.0
+  - font-ttf-dejavu-sans-mono=2.37
+  - font-ttf-inconsolata=3.000
+  - font-ttf-source-code-pro=2.038
+  - font-ttf-ubuntu=0.83
+  - fontconfig=2.15.0
+  - fonts-conda-ecosystem=1
+  - fonts-conda-forge=1
+  - freetype=2.14.1
+  - fribidi=1.0.16
+  - gcc_impl_linux-64=12.3.0
+  - gcc_linux-64=12.3.0
+  - gfortran_impl_linux-64=12.3.0
+  - gfortran_linux-64=12.3.0
+  - glpk=5.0
+  - gmp=6.3.0
+  - graphite2=1.3.14
+  - gsl=2.7
+  - gxx_impl_linux-64=12.3.0
+  - gxx_linux-64=12.3.0
+  - harfbuzz=11.0.0
+  - icu=75.1
+  - jq=1.8.1
+  - kernel-headers_linux-64=4.18.0
+  - keyutils=1.6.3
+  - krb5=1.21.3
+  - ld_impl_linux-64=2.40
+  - lerc=4.0.0
+  - libblas=3.11.0
+  - libcblas=3.11.0
+  - libcurl=8.18.0
+  - libdeflate=1.22
+  - libedit=3.1.20250104
+  - libev=4.33
+  - libexpat=2.7.3
+  - libffi=3.5.2
+  - libfreetype=2.14.1
+  - libfreetype6=2.14.1
+  - libgcc=15.2.0
+  - libgcc-devel_linux-64=12.3.0
+  - libgcc-ng=15.2.0
+  - libgfortran=15.2.0
+  - libgfortran-ng=15.2.0
+  - libgfortran5=15.2.0
+  - libglib=2.84.0
+  - libgomp=15.2.0
+  - libiconv=1.18
+  - libjpeg-turbo=3.1.2
+  - liblapack=3.11.0
+  - liblzma=5.8.2
+  - liblzma-devel=5.8.2
+  - libnghttp2=1.67.0
+  - libnsl=2.0.1
+  - libopenblas=0.3.30
+  - libpng=1.6.54
+  - libsanitizer=12.3.0
+  - libsqlite=3.51.2
+  - libssh2=1.11.1
+  - libstdcxx=15.2.0
+  - libstdcxx-devel_linux-64=12.3.0
+  - libstdcxx-ng=15.2.0
+  - libtiff=4.7.0
+  - libuuid=2.41.3
+  - libuv=1.51.0
+  - libwebp-base=1.6.0
+  - libxcb=1.17.0
+  - libxcrypt=4.4.36
+  - libxml2=2.15.1
+  - libxml2-16=2.15.1
+  - libzlib=1.3.1
+  - make=4.4.1
+  - ncurses=6.5
+  - nlopt=2.8.0
+  - numpy=1.24.4
+  - oniguruma=6.9.10
+  - openssl=3.6.1
+  - pandoc=3.9
+  - pango=1.56.3
+  - pcre2=10.44
+  - pip=24.3.1
+  - pixman=0.46.4
+  - pthread-stubs=0.4
+  - python=3.8.20
+  - python_abi=3.8
+  - pyyaml=6.0.2
+  - r-abind=1.4_8
+  - r-askpass=1.2.1
+  - r-base=4.4.1
+  - r-base64enc=0.1_6
+  - r-bh=1.87.0_1
+  - r-bitops=1.0_9
+  - r-bslib=0.10.0
+  - r-cachem=1.1.0
+  - r-catools=1.18.3
+  - r-cli=3.6.5
+  - r-cluster=2.1.8.2
+  - r-codetools=0.2_20
+  - r-colorspace=2.1_2
+  - r-commonmark=2.0.0
+  - r-cowplot=1.2.0
+  - r-cpp11=0.5.3
+  - r-crayon=1.5.3
+  - r-crosstalk=1.2.2
+  - r-curl=7.0.0
+  - r-data.table=1.17.8
+  - r-deldir=2.0_4
+  - r-digest=0.6.39
+  - r-dotcall64=1.2
+  - r-dplyr=1.2.0
+  - r-dqrng=0.3.2
+  - r-ellipsis=0.3.2
+  - r-evaluate=1.0.5
+  - r-fansi=1.0.7
+  - r-farver=2.1.2
+  - r-fastdummies=1.7.5
+  - r-fastmap=1.2.0
+  - r-fitdistrplus=1.2_6
+  - r-fnn=1.1.4.1
+  - r-fontawesome=0.5.3
+  - r-formatr=1.14
+  - r-fs=1.6.6
+  - r-futile.logger=1.4.9
+  - r-futile.options=1.0.1
+  - r-future=1.69.0
+  - r-future.apply=1.20.1
+  - r-generics=0.1.4
+  - r-ggplot2=4.0.2
+  - r-ggrepel=0.9.6
+  - r-ggridges=0.5.7
+  - r-globals=0.19.0
+  - r-glue=1.8.0
+  - r-goftest=1.2_3
+  - r-gplots=3.3.0
+  - r-gridextra=2.3
+  - r-gsl=2.1_8
+  - r-gtable=0.3.6
+  - r-gtools=3.9.5
+  - r-here=1.0.2
+  - r-hexbin=1.28.5
+  - r-highr=0.11
+  - r-htmltools=0.5.9
+  - r-htmlwidgets=1.6.4
+  - r-httpuv=1.6.16
+  - r-httr=1.4.7
+  - r-ica=1.0_3
+  - r-igraph=2.1.4
+  - r-irlba=2.3.7
+  - r-isoband=0.3.0
+  - r-jquerylib=0.1.4
+  - r-jsonlite=2.0.0
+  - r-kernsmooth=2.23_26
+  - r-knitr=1.51
+  - r-labeling=0.4.3
+  - r-lambda.r=1.2.4
+  - r-later=1.4.5
+  - r-lattice=0.22_7
+  - r-lazyeval=0.2.2
+  - r-leidenbase=0.1.36
+  - r-lifecycle=1.0.5
+  - r-listenv=0.10.0
+  - r-lmtest=0.9_40
+  - r-magrittr=2.0.4
+  - r-mass=7.3_65
+  - r-matrix=1.7_4
+  - r-matrixstats=1.5.0
+  - r-mclust=6.1.2
+  - r-memoise=2.0.1
+  - r-mime=0.13
+  - r-miniui=0.1.2
+  - r-munsell=0.5.1
+  - r-mvtnorm=1.3_3
+  - r-nlme=3.1_168
+  - r-nloptr=2.1.1
+  - r-openssl=2.3.4
+  - r-otel=0.2.0
+  - r-parallelly=1.46.1
+  - r-patchwork=1.3.2
+  - r-pbapply=1.7_4
+  - r-pillar=1.11.1
+  - r-pkgconfig=2.0.3
+  - r-plotly=4.12.0
+  - r-plyr=1.8.9
+  - r-png=0.1_8
+  - r-polyclip=1.10_7
+  - r-progressr=0.18.0
+  - r-promises=1.5.0
+  - r-purrr=1.2.1
+  - r-r6=2.6.1
+  - r-rann=2.6.2
+  - r-rappdirs=0.3.4
+  - r-rcolorbrewer=1.1_3
+  - r-rcpp=1.1.1
+  - r-rcppannoy=0.0.23
+  - r-rcpparmadillo=15.2.3_1
+  - r-rcppeigen=0.3.4.0.2
+  - r-rcpphnsw=0.6.0
+  - r-rcppprogress=0.4.2
+  - r-rcpptoml=0.2.3
+  - r-reshape2=1.4.5
+  - r-reticulate=1.44.1
+  - r-rlang=1.1.7
+  - r-rmarkdown=2.30
+  - r-rocr=1.0_12
+  - r-rprojroot=2.1.1
+  - r-rspectra=0.16_2
+  - r-rsvd=1.0.5
+  - r-rtsne=0.17
+  - r-s7=0.2.1
+  - r-sass=0.4.10
+  - r-scales=1.4.0
+  - r-scattermore=1.2
+  - r-sctransform=0.4.3
+  - r-seurat=5.4.0
+  - r-seuratobject=5.3.0
+  - r-shiny=1.12.1
+  - r-sitmo=2.0.2
+  - r-snow=0.4_4
+  - r-sourcetools=0.1.7_1
+  - r-sp=2.2_0
+  - r-spam=2.11_3
+  - r-spatstat.data=3.1_9
+  - r-spatstat.explore=3.7_0
+  - r-spatstat.geom=3.7_0
+  - r-spatstat.random=3.4_4
+  - r-spatstat.sparse=3.1_0
+  - r-spatstat.univar=3.1_6
+  - r-spatstat.utils=3.2_1
+  - r-stringi=1.8.7
+  - r-stringr=1.6.0
+  - r-survival=3.8_6
+  - r-sys=3.4.3
+  - r-tensor=1.5.1
+  - r-tibble=3.3.1
+  - r-tidyr=1.3.2
+  - r-tidyselect=1.2.1
+  - r-tinytex=0.58
+  - r-utf8=1.2.6
+  - r-uwot=0.2.4
+  - r-vctrs=0.7.1
+  - r-viridislite=0.4.3
+  - r-withr=3.0.2
+  - r-xfun=0.56
+  - r-xtable=1.8_4
+  - r-yaml=2.3.12
+  - r-zoo=1.8_15
+  - readline=8.3
+  - rhash=1.4.6
+  - sed=4.9
+  - setuptools=75.3.0
+  - sysroot_linux-64=2.28
+  - tk=8.6.13
+  - tktable=2.10
+  - toml=0.10.2
+  - tomlkit=0.13.2
+  - tzdata=2025c
+  - wheel=0.45.1
+  - xmltodict=0.14.2
+  - xorg-libice=1.1.2
+  - xorg-libsm=1.2.6
+  - xorg-libx11=1.8.12
+  - xorg-libxau=1.0.12
+  - xorg-libxdmcp=1.1.5
+  - xorg-libxext=1.3.7
+  - xorg-libxrender=0.9.12
+  - xorg-libxt=1.3.1
+  - xz=5.8.2
+  - xz-gpl-tools=5.8.2
+  - xz-tools=5.8.2
+  - yaml=0.2.5
+  - yq=3.4.3
+  - zstd=1.5.7
+  - pip:
+      - anndata==0.9.2
+      - anndata2ri==1.3.1
+      - backports.zoneinfo==0.2.1
+      - cffi==1.17.1
+      - contourpy==1.1.1
+      - cycler==0.12.1
+      - fonttools==4.57.0
+      - get-annotations==0.1.2
+      - h5py==3.11.0
+      - igraph==0.11.8
+      - importlib_metadata==8.5.0
+      - importlib_resources==6.4.5
+      - Jinja2==3.1.6
+      - joblib==1.4.2
+      - kiwisolver==1.4.7
+      - leidenalg==0.10.2
+      - llvmlite==0.41.1
+      - louvain==0.8.2
+      - MarkupSafe==2.1.5
+      - matplotlib==3.7.5
+      - natsort==8.4.0
+      - networkx==3.1
+      - numba==0.58.1
+      - nvidia-ml-py3==7.352.0
+      - packaging==25.0
+      - pandas==2.0.3
+      - patsy==1.0.2
+      - pillow==10.4.0
+      - pycparser==2.23
+      - pynndescent==0.6.0
+      - pyparsing==3.1.4
+      - python-dateutil==2.9.0.post0
+      - pytz==2025.2
+      - rpy2==3.5.17
+      - scanpy==1.9.8
+      - scikit-learn==1.3.2
+      - scipy==1.10.1
+      - seaborn==0.13.2
+      - session_info==1.0.1
+      - setuptools==75.1.0
+      - six==1.17.0
+      - statsmodels==0.14.1
+      - stdlib-list==0.10.0
+      - texttable==1.7.0
+      - threadpoolctl==3.5.0
+      - tqdm==4.67.1
+      - tzdata==2025.3
+      - tzlocal==5.2
+      - umap-learn==0.5.7
+      - zipp==3.20.2
+# R packages that no conda package provides. Not a conda section; conda ignores it.
+r_packages:
+  # R 4.4.1 in the conda environment at /opt/conda-env
+  - BiocManager==1.30.27  # CRAN
+  - BiocNeighbors==2.0.1  # Bioconductor
+  - BiocParallel==1.40.2  # Bioconductor
+  - BiocVersion==3.20.0  # Bioconductor
+  - brio==1.1.5  # CRAN
+  - callr==3.7.6  # CRAN
+  - desc==1.4.3  # CRAN
+  - diffobj==0.3.6  # CRAN
+  - foreach==1.5.2  # CRAN
+  - glasso==1.11  # CRAN
+  - glmnet==4.1-10  # CRAN
+  - hms==1.1.4  # CRAN
+  - intervals==0.15.5  # CRAN
+  - iterators==1.0.14  # CRAN
+  - MatrixGenerics==1.18.1  # Bioconductor
+  - mgcv==1.9-4  # CRAN
+  - mombf==3.5.4  # CRAN
+  - ncvreg==3.16.0  # CRAN
+  - patrick==0.3.1  # CRAN
+  - pkgbuild==1.4.8  # CRAN
+  - pkgload==1.5.0  # CRAN
+  - pracma==2.4.6  # CRAN
+  - praise==1.0.0  # CRAN
+  - prettyunits==1.2.0  # CRAN
+  - processx==3.8.6  # CRAN
+  - progress==1.2.3  # CRAN
+  - ps==1.9.1  # CRAN
+  - RcppDist==0.1.1.1  # CRAN
+  - remotes==2.5.0  # CRAN
+  - shape==1.4.6.1  # CRAN
+  - SingleCellExperiment==1.28.1  # Bioconductor
+  - stadia==1.0.1  # github: Paul-YPH/STADIA@04f5494
+  - testthat==3.3.2  # CRAN
+  - waldo==0.6.2  # CRAN

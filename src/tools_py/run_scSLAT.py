@@ -1,3 +1,4 @@
+import os
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -97,7 +98,11 @@ def run_scSLAT(adata, **args_dict):
             sc.pp.neighbors(rna, metric="cosine")
             
             if rna.obs['species'].unique()[0] == 'mouse':
-                gtf = "/nfs/roberts/home/py95/project_pi_xz735/py95/SOI_bench/code/tools_py/GLUE/gencode.vM30.annotation.gtf.gz"
+                gtf = os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)),
+                    "GLUE",
+                    "gencode.vM30.annotation.gtf.gz",
+                )
             
             scglue.data.get_gene_annotation(
                 rna, gtf=gtf,
