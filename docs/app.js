@@ -364,8 +364,31 @@ class Recommender {
     return false;
   }
 
-  recommend(profile) {
-    const candidates = this.kb.dataset_rankings.filter((r) => r.task_type === profile.task_type);
+  matchesExactPanelCriteria(profile, rankingEntry) {
+    if (!profile.task_type || rankingEntry.task_type !== profile.task_type) return false;
+    const dp = rankingEntry.dataset_profile || {};
+    if (profile.integration_mode && dp.integration_mode !== profile.integration_mode) return false;
+    if (profile.technology) {
+      if (!dp.technology || normalizeText(dp.technology) !== normalizeText(profile.technology)) return false;
+    }
+    if (profile.species) {
+      if (!dp.species || dp.species !== profile.species) return false;
+    }
+    if (profile.tissue) {
+      if (!dp.tissue || dp.tissue !== profile.tissue) return false;
+    }
+    if (profile.num_locations !== null && profile.num_locations !== undefined) {
+      const req = Number(profile.num_locations);
+      if (!Number.isFinite(req) || req < 200 || req > 250000) return false;
+      const med = dp.num_locations && dp.num_locations.median;
+      if (!med) return false;
+      const ratio = Math.max(req, med) / Math.min(req, med);
+      if (ratio > 5.0) return false;
+    }
+    return true;
+  }
+
+  scoreCandidates(profile, candidates, allowZeroSimFallback = true) {
     const scored = [];
     for (const c of candidates) {
       const sim = this.datasetSimilarity(profile, c.dataset_profile, c.origin);
@@ -382,8 +405,10 @@ class Recommender {
       } else {
         matched = scored.slice(0, 5);
       }
-    } else {
+    } else if (allowZeroSimFallback) {
       matched = candidates.slice(0, 5).map((c) => [0.5, c]);
+    } else {
+      matched = [];
     }
 
     const buckets = new Map();
@@ -485,6 +510,42 @@ class Recommender {
           avoid_deep_learning: profile.avoid_deep_learning,
         },
       },
+    };
+  }
+
+  recommend(profile) {
+    const candidates = this.kb.dataset_rankings.filter((r) => r.task_type === profile.task_type);
+    return this.scoreCandidates(profile, candidates, true);
+  }
+
+  recommendExactPanel(profile) {
+    if (!profile.task_type) {
+      return {
+        status: "missing_task",
+        matched_datasets: [],
+        recommended_methods: [],
+        discarded_methods: [],
+      };
+    }
+    const exactCandidates = this.kb.dataset_rankings.filter((r) => this.matchesExactPanelCriteria(profile, r));
+    if (exactCandidates.length === 0) {
+      return {
+        status: "no_exact_dataset",
+        matched_datasets: [],
+        recommended_methods: [],
+        discarded_methods: [],
+      };
+    }
+    const scored = this.scoreCandidates(profile, exactCandidates, true);
+    if (scored.recommended_methods.length === 0) {
+      return {
+        status: "no_method_after_constraints",
+        ...scored,
+      };
+    }
+    return {
+      status: "ok",
+      ...scored,
     };
   }
 }
@@ -772,9 +833,91 @@ class WebConversationAgent {
     return JSON.parse(txt.slice(s, e + 1));
   }
 
+  formatProfileSummary(profile) {
+    const bits = [];
+    if (profile.task_type) bits.push(`Task: \`${profile.task_type}\``);
+    if (profile.integration_mode) bits.push(`Mode: \`${profile.integration_mode}\``);
+    if (profile.technology) bits.push(`Platform: \`${profile.technology}\``);
+    if (profile.species) bits.push(`Species: \`${profile.species}\``);
+    if (profile.tissue) bits.push(`Tissue: \`${profile.tissue}\``);
+    if (profile.num_locations) bits.push(`Spots/Cells: \`~${profile.num_locations}\``);
+    if (profile.max_memory_gb) bits.push(`Memory <= \`${profile.max_memory_gb} GB\``);
+    if (profile.avoid_high_memory) bits.push(`Avoid >64 GB RAM`);
+    if (profile.avoid_deep_learning) bits.push(`Non-DL only`);
+    return bits.join(" · ") || "unspecified filters";
+  }
+
+  runPanelLookup(profile) {
+    this.lastWarning = null;
+    const out = this.recommender.recommendExactPanel(profile);
+    const summaryStr = this.formatProfileSummary(profile);
+
+    if (out.status === "missing_task") {
+      return {
+        text: [
+          "## Select an Integration Task",
+          "Please select an **Integration Task** (`Embedding`, `Mapping`, `Matching`, or `Multi-omics`) in the right-hand panel before running a benchmark lookup.",
+        ].join("\n"),
+        result: null,
+        responseMode: "panel_notice",
+        needApiCta: false,
+      };
+    }
+
+    if (out.status === "no_exact_dataset") {
+      return {
+        text: [
+          "## No Direct Match in Benchmark",
+          `The \`SOI_Bench\` benchmark does not contain a directly evaluated dataset matching your selected filter combination (${summaryStr}).`,
+          "- **Recommended next step**: Connect an OpenAI-compatible API key in **API Key Settings** above to ask the **LLM Agent** for cross-scenario reasoning and closest recommended alternatives.",
+        ].join("\n"),
+        result: null,
+        responseMode: "no_match",
+        needApiCta: true,
+      };
+    }
+
+    if (out.status === "no_method_after_constraints") {
+      const dsIds = out.matched_datasets.map((d) => `\`${d.dataset_id}\``).join(", ");
+      return {
+        text: [
+          "## No Benchmarked Method Meets All Constraints",
+          `Exact benchmark datasets were found (${dsIds}), but no evaluated method satisfied all strict constraints (${summaryStr}).`,
+          "- **Recommended next step**: Relax the memory / non-deep-learning filter on the right, or connect an API key above to ask the **LLM Agent** for resource-accuracy trade-off guidance.",
+        ].join("\n"),
+        result: null,
+        responseMode: "no_match",
+        needApiCta: true,
+      };
+    }
+
+    const reply = renderRuleBasedAnswer(profile, out);
+    this.hasDeliveredRecommendation = true;
+    return {
+      text: reply,
+      result: out,
+      responseMode: "recommendation",
+      needApiCta: false,
+    };
+  }
+
   async respond(message, apiConfig = null) {
     this.lastWarning = null;
     const useLlm = Boolean(apiConfig && apiConfig.apiKey && apiConfig.apiKey.trim());
+
+    if (!useLlm) {
+      return {
+        text: [
+          "## API Key Required for Free-Text Chat",
+          "Free-text conversation is only enabled when connected to an LLM API.",
+          "- **To ask questions in natural language**: connect your OpenAI-compatible API key in **API Key Settings** above and send your message again.",
+          "- **To query without an API key**: select your dataset attributes in the **right-hand Dataset Profile panel** and click **Run Benchmark Match** (or click one of the preset benchmark scenarios above).",
+        ].join("\n"),
+        result: null,
+        responseMode: "api_required",
+        needApiCta: true,
+      };
+    }
 
     let responseMode = !this.isFollowUpTurn(message)
       ? "recommendation"
@@ -786,30 +929,30 @@ class WebConversationAgent {
     this.history.push({ role: "user", content: message });
     this.profile = this.parser.updateProfile(this.profile, message);
 
-    if (useLlm) {
+    try {
+      const modeRaw = await this.callOpenAI(
+        apiConfig,
+        this.kb.prompts.classify_intent,
+        JSON.stringify({
+          has_prior_recommendation: this.hasDeliveredRecommendation,
+          profile: this.profile,
+          conversation_history: this.history.slice(-8),
+          latest_user_message: message,
+        })
+      );
       try {
-        const modeRaw = await this.callOpenAI(
-          apiConfig,
-          this.kb.prompts.classify_intent,
-          JSON.stringify({
-            has_prior_recommendation: this.hasDeliveredRecommendation,
-            profile: this.profile,
-            conversation_history: this.history.slice(-8),
-            latest_user_message: message,
-          })
-        );
         const parsedMode = this.extractJsonObject(modeRaw).response_mode;
         if (["recommendation", "follow_up_recommendation", "follow_up_qa"].includes(parsedMode)) {
           responseMode = parsedMode;
         }
       } catch (_) {}
 
+      const profRaw = await this.callOpenAI(
+        apiConfig,
+        this.kb.prompts.extract_profile,
+        JSON.stringify({ current_profile: this.profile, latest_user_message: message })
+      );
       try {
-        const profRaw = await this.callOpenAI(
-          apiConfig,
-          this.kb.prompts.extract_profile,
-          JSON.stringify({ current_profile: this.profile, latest_user_message: message })
-        );
         const parsed = this.extractJsonObject(profRaw);
         this.profile.task_type = canonicalizeTask(parsed.task_type) || this.profile.task_type;
         this.profile.integration_mode = detectIntegrationMode(parsed.integration_mode) || this.profile.integration_mode;
@@ -832,59 +975,74 @@ class WebConversationAgent {
         if (parsed.max_memory_gb) this.profile.max_memory_gb = parsed.max_memory_gb;
         if (parsed.avoid_deep_learning === true) this.profile.avoid_deep_learning = true;
       } catch (_) {}
-    }
 
-    const missing = this.recommender.missingFields(this.profile);
-    if (!this.recommender.canRecommend(this.profile)) {
-      const reply = buildFollowUpQuestions(missing);
-      this.history.push({ role: "assistant", content: reply });
-      return { text: reply, result: null, responseMode };
-    }
-
-    const result = this.recommender.recommend(this.profile);
-
-    // Enrich recommended_methods with Stage 1 / Stage 2 Exploratory Analysis tags for LLM awareness
-    const enrichedMethods = result.recommended_methods.map((m) => ({
-      ...m,
-      stage: (this.kb.method_meta[m.method] && this.kb.method_meta[m.method].stage) || "Stage 1 (Preregistered)",
-    }));
-
-    if (useLlm) {
-      try {
-        const promptBody =
-          responseMode === "follow_up_qa" ? this.kb.prompts.follow_up_answer : this.kb.prompts.recommendation_answer;
-        const sysPrompt = `${this.kb.prompts.system}\n\nNote: Methods labeled 'Stage 2 (Exploratory Analysis)' were added in Stage 2 of this Registered Report; mention this briefly if recommending one.\n\n${promptBody}`;
-        const payload = JSON.stringify({
-          profile: this.profile,
+      const missing = this.recommender.missingFields(this.profile);
+      if (!this.recommender.canRecommend(this.profile)) {
+        const clarifyPrompt = [
+          this.kb.prompts.system,
+          "The user just sent a greeting, general question, or partial dataset description without enough details to match a specific benchmark scenario yet.",
+          "Respond naturally and concisely in the user's language as the SOI_Bench recommendation assistant (covering 44 spatial omics integration methods, 118 datasets, and 314 benchmark scenarios across multi-slice embedding, spatial mapping, spot matching, and spatial multi-omics).",
+          "Politely ask them for the key missing dataset details needed to match the benchmark.",
+        ].join("\n\n");
+        const clarifyPayload = JSON.stringify({
           latest_user_message: message,
-          response_mode: responseMode,
-          conversation_history: this.history.slice(-8),
-          recommendation_payload: {
-            matched_datasets: result.matched_datasets,
-            recommended_methods: enrichedMethods,
-            discarded_methods: result.discarded_methods,
-            summary: result.summary,
-            hardware_guidance: gpuQ ? this.buildHardwareGuidance(message, result) : null,
-          },
+          current_profile: this.profile,
+          missing_fields: missing,
+          conversation_history: this.history.slice(-6),
         });
-        const llmReply = (await this.callOpenAI(apiConfig, sysPrompt, payload)).trim();
-        if (llmReply) {
-          this.history.push({ role: "assistant", content: llmReply });
-          this.hasDeliveredRecommendation = true;
-          return { text: llmReply, result, responseMode };
-        }
-      } catch (err) {
-        this.lastWarning = `LLM request failed (${err.message}). Switched seamlessly to deterministic benchmark output.`;
+        const clarifyReply = (await this.callOpenAI(apiConfig, clarifyPrompt, clarifyPayload)).trim();
+        const finalClarify = clarifyReply || buildFollowUpQuestions(missing);
+        this.history.push({ role: "assistant", content: finalClarify });
+        return { text: finalClarify, result: null, responseMode: "clarify", needApiCta: false };
       }
-    }
 
-    const reply =
-      responseMode === "follow_up_qa"
-        ? this.renderNaturalFollowUp(message, result)
-        : renderRuleBasedAnswer(this.profile, result);
-    this.history.push({ role: "assistant", content: reply });
-    this.hasDeliveredRecommendation = true;
-    return { text: reply, result, responseMode };
+      const exactCheck = this.recommender.recommendExactPanel(this.profile);
+      const result = exactCheck.status === "ok" ? exactCheck : this.recommender.recommend(this.profile);
+      const enrichedMethods = result.recommended_methods.map((m) => ({
+        ...m,
+        stage: (this.kb.method_meta[m.method] && this.kb.method_meta[m.method].stage) || "Stage 1 (Preregistered)",
+      }));
+
+      const exactNote =
+        exactCheck.status === "ok"
+          ? "Exact benchmark datasets matching the requested categorical parameters were found."
+          : "Note: No benchmark dataset matched every requested categorical attribute simultaneously; `matched_datasets` below represent the closest related benchmark scenarios. Explicitly state this to the user and explain how you extrapolated from these nearest benchmark scenarios.";
+
+      const promptBody =
+        responseMode === "follow_up_qa" ? this.kb.prompts.follow_up_answer : this.kb.prompts.recommendation_answer;
+      const sysPrompt = `${this.kb.prompts.system}\n\n${exactNote}\nNote: Methods labeled 'Stage 2 (Exploratory Analysis)' were added in Stage 2 of this Registered Report; mention this briefly if recommending one.\n\n${promptBody}`;
+      const payload = JSON.stringify({
+        profile: this.profile,
+        exact_benchmark_match: exactCheck.status === "ok",
+        latest_user_message: message,
+        response_mode: responseMode,
+        conversation_history: this.history.slice(-8),
+        recommendation_payload: {
+          matched_datasets: result.matched_datasets,
+          recommended_methods: enrichedMethods,
+          discarded_methods: result.discarded_methods,
+          summary: result.summary,
+          hardware_guidance: gpuQ ? this.buildHardwareGuidance(message, result) : null,
+        },
+      });
+      const llmReply = (await this.callOpenAI(apiConfig, sysPrompt, payload)).trim();
+      this.history.push({ role: "assistant", content: llmReply });
+      this.hasDeliveredRecommendation = true;
+      return { text: llmReply, result, responseMode, needApiCta: false };
+    } catch (err) {
+      this.history.pop();
+      return {
+        text: [
+          "## API Connection Error",
+          `Could not complete the LLM request (\`${err.message}\`).`,
+          "- Please check your **API Key**, **Model**, and **API Base URL** in **API Key Settings** above.",
+          "- Or click **Clear Key** to switch back to exact right-hand panel benchmark lookup.",
+        ].join("\n"),
+        result: null,
+        responseMode: "api_error",
+        needApiCta: true,
+      };
+    }
   }
 }
 
@@ -989,12 +1147,24 @@ function initBrowserUI() {
   addOptions(els.pSpecies, agent.parser.species);
   addOptions(els.pTissue, agent.parser.tissues.slice().sort());
 
+  function hasApiKey() {
+    return Boolean(els.apiKey.value.trim());
+  }
+
+  function openApiSettings() {
+    els.apiDrawer.classList.remove("hidden");
+    els.apiKey.focus();
+  }
+
   function updateModeIndicator() {
-    const active = Boolean(els.apiKey.value.trim());
+    const active = hasApiKey();
     els.modePill.classList.toggle("llm-active", active);
     els.modeText.textContent = active
-      ? `LLM + Benchmark Mode (${els.apiModel.value.trim() || "gpt-5-mini"})`
-      : "Deterministic Benchmark Mode (No API Key Needed)";
+      ? `LLM Agent Connected (${els.apiModel.value.trim() || "gpt-5-mini"})`
+      : "Panel Lookup Mode (Connect API Key for Chat)";
+    els.input.placeholder = active
+      ? "Ask freely about your spatial omics dataset, or follow up on memory, runtime, GPU requirements, or method trade-offs..."
+      : "Connect an API key above to ask free-text questions, or select dataset parameters in the right-hand panel...";
   }
 
   els.apiToggle.addEventListener("click", () => els.apiDrawer.classList.toggle("hidden"));
@@ -1017,6 +1187,19 @@ function initBrowserUI() {
     els.pMem.value = p.max_memory_gb || "";
     els.pHighMem.checked = Boolean(p.avoid_high_memory);
     els.pNoDl.checked = Boolean(p.avoid_deep_learning);
+  }
+
+  function readProfileFromSidebar() {
+    agent.profile.task_type = els.pTask.value || null;
+    agent.profile.integration_mode = els.pMode.value || null;
+    agent.profile.technology = els.pTech.value || null;
+    agent.profile.species = els.pSpecies.value || null;
+    agent.profile.tissue = els.pTissue.value || null;
+    agent.profile.num_locations = els.pLocs.value ? parseInt(els.pLocs.value, 10) : null;
+    agent.profile.priority = els.pPrio.value || "balanced";
+    agent.profile.max_memory_gb = els.pMem.value ? parseFloat(els.pMem.value) : null;
+    agent.profile.avoid_high_memory = els.pHighMem.checked;
+    agent.profile.avoid_deep_learning = els.pNoDl.checked;
   }
 
   function renderEvidenceCards(result) {
@@ -1077,27 +1260,27 @@ function initBrowserUI() {
     const topName = result.recommended_methods[0] ? result.recommended_methods[0].method : "the top method";
     const discardedMem = result.discarded_methods[0] ? result.discarded_methods[0].method : null;
     const followBtnMem = discardedMem
-      ? `<button class="pill-btn followup-chip" data-q="How large memory does ${escapeHtml(discardedMem)} need to run it?">Memory of ${escapeHtml(discardedMem)}?</button>`
-      : `<button class="pill-btn followup-chip" data-q="How much memory does ${escapeHtml(topName)} need?">Memory of ${escapeHtml(topName)}?</button>`;
+      ? `<button class="pill-btn followup-chip" data-q="How large memory does ${escapeHtml(discardedMem)} need to run it?">Ask LLM: Memory of ${escapeHtml(discardedMem)}?</button>`
+      : `<button class="pill-btn followup-chip" data-q="How much memory does ${escapeHtml(topName)} need?">Ask LLM: Memory of ${escapeHtml(topName)}?</button>`;
 
     return `
       <div class="evidence-section">
         ${methodCards ? `<div class="evidence-heading">Structured Benchmark Evidence (Top Recommended Methods)</div><div class="method-cards-grid">${methodCards}</div>` : ""}
-        <div class="evidence-heading">Closest Matched Benchmark Datasets</div>
+        <div class="evidence-heading">Matched Benchmark Datasets</div>
         <table class="matched-ds-table">
           <thead><tr><th>ID</th><th>Technology</th><th>Context</th><th>Sim.</th><th>Dataset Top-3</th></tr></thead>
           <tbody>${dsRows}</tbody>
         </table>
         <div class="followup-suggestions">
           ${followBtnMem}
-          <button class="pill-btn followup-chip" data-q="Can ${escapeHtml(topName)} run on RTX 5000?">GPU for ${escapeHtml(topName)}?</button>
-          <button class="pill-btn followup-chip" data-q="Introduce the matched datasets">Introduce matched datasets</button>
+          <button class="pill-btn followup-chip" data-q="Can ${escapeHtml(topName)} run on RTX 5000?">Ask LLM: GPU for ${escapeHtml(topName)}?</button>
+          <button class="pill-btn followup-chip" data-q="Compare the top recommended methods and their trade-offs">Ask LLM: Compare trade-offs</button>
         </div>
       </div>
     `;
   }
 
-  function appendMessage(role, markdownText, result = null, responseMode = "recommendation", warning = null) {
+  function appendMessage(role, markdownText, result = null, responseMode = "recommendation", warning = null, needApiCta = false) {
     const row = document.createElement("div");
     row.className = `msg-row ${role}`;
     const roleLabel = document.createElement("div");
@@ -1109,6 +1292,9 @@ function initBrowserUI() {
     let inner = "";
     if (warning) inner += `<div class="toast-warn">${escapeHtml(warning)}</div>`;
     inner += renderMarkdown(markdownText);
+    if (needApiCta) {
+      inner += `<div class="connect-api-cta"><button type="button" class="btn-connect-inline">Connect API Key to Ask LLM Agent</button></div>`;
+    }
     if (role === "assistant" && result && responseMode !== "follow_up_qa") {
       inner += renderEvidenceCards(result);
     }
@@ -1116,6 +1302,9 @@ function initBrowserUI() {
 
     bubble.querySelectorAll(".followup-chip").forEach((btn) => {
       btn.addEventListener("click", () => submitUserQuery(btn.getAttribute("data-q")));
+    });
+    bubble.querySelectorAll(".btn-connect-inline").forEach((btn) => {
+      btn.addEventListener("click", openApiSettings);
     });
 
     row.appendChild(roleLabel);
@@ -1138,6 +1327,14 @@ function initBrowserUI() {
 
     appendMessage("user", text);
     els.input.value = "";
+
+    if (!hasApiKey()) {
+      openApiSettings();
+      const out = await agent.respond(text, null);
+      appendMessage("assistant", out.text, null, out.responseMode, null, out.needApiCta);
+      return;
+    }
+
     els.sendBtn.disabled = true;
     els.sendBtn.textContent = "Thinking...";
 
@@ -1149,17 +1346,29 @@ function initBrowserUI() {
       };
       const out = await agent.respond(text, apiCfg);
       syncSidebarFromProfile();
-      appendMessage("assistant", out.text, out.result, out.responseMode, agent.lastWarning);
+      appendMessage("assistant", out.text, out.result, out.responseMode, agent.lastWarning, out.needApiCta);
     } finally {
       els.sendBtn.disabled = false;
       els.sendBtn.textContent = "Ask Agent";
     }
   }
 
+  function executePanelLookup(customQueryText = null) {
+    const summaryStr = agent.formatProfileSummary(agent.profile);
+    if (hasApiKey()) {
+      const q = customQueryText || `Recommend spatial omics integration methods for dataset profile: ${summaryStr}.`;
+      submitUserQuery(q);
+      return;
+    }
+    appendMessage("user", `Panel Benchmark Lookup: ${summaryStr}`);
+    const out = agent.runPanelLookup(agent.profile);
+    appendMessage("assistant", out.text, out.result, out.responseMode, null, out.needApiCta);
+  }
+
   function appendWelcome() {
     appendMessage(
       "assistant",
-      "Welcome to **SOI_Bench Agent**. Describe your spatial omics dataset (integration task, platform, species/tissue, number of slices or modalities, approximate spot count, and runtime/memory priorities), or click one of the benchmark examples above.\n\n- **No API Key required** for deterministic benchmark matching and ranking across all 44 methods and 314 scenarios.\n- **Optional**: click **API Key Settings** at the top right to connect your own OpenAI (or compatible) API key for full natural-language synthesis."
+      "Welcome to **SOI_Bench Recommendation Agent**.\n\n- **Without an API Key**: Select your dataset parameters in the **right-hand Dataset Profile panel** and click **Run Benchmark Match** (or click a preset benchmark scenario above) to look up exact benchmark results. If a combination is not directly covered in the benchmark, you will be prompted to connect an API key.\n- **With an API Key**: Click **API Key Settings** at the top right to connect your OpenAI-compatible API key for open-ended natural-language conversation, follow-up Q&A, and cross-scenario LLM reasoning."
     );
   }
 
@@ -1176,36 +1385,20 @@ function initBrowserUI() {
   document.querySelectorAll(".example-query-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       agent.reset();
+      const rawProf = btn.getAttribute("data-profile");
+      if (rawProf) {
+        try {
+          Object.assign(agent.profile, JSON.parse(rawProf));
+        } catch (_) {}
+      }
       syncSidebarFromProfile();
-      submitUserQuery(btn.getAttribute("data-query"));
+      executePanelLookup(btn.getAttribute("data-query"));
     });
   });
 
   els.applyProfileBtn.addEventListener("click", () => {
-    agent.profile.task_type = els.pTask.value || null;
-    agent.profile.integration_mode = els.pMode.value || null;
-    agent.profile.technology = els.pTech.value || null;
-    agent.profile.species = els.pSpecies.value || null;
-    agent.profile.tissue = els.pTissue.value || null;
-    agent.profile.num_locations = els.pLocs.value ? parseInt(els.pLocs.value, 10) : null;
-    agent.profile.priority = els.pPrio.value || "balanced";
-    agent.profile.max_memory_gb = els.pMem.value ? parseFloat(els.pMem.value) : null;
-    agent.profile.avoid_high_memory = els.pHighMem.checked;
-    agent.profile.avoid_deep_learning = els.pNoDl.checked;
-
-    const parts = [];
-    if (agent.profile.task_type) parts.push(`task=${agent.profile.task_type}`);
-    if (agent.profile.integration_mode) parts.push(`mode=${agent.profile.integration_mode}`);
-    if (agent.profile.technology) parts.push(`platform=${agent.profile.technology}`);
-    if (agent.profile.species) parts.push(`species=${agent.profile.species}`);
-    if (agent.profile.tissue) parts.push(`tissue=${agent.profile.tissue}`);
-    if (agent.profile.num_locations) parts.push(`locations=${agent.profile.num_locations}`);
-    parts.push(`priority=${agent.profile.priority}`);
-    if (agent.profile.max_memory_gb) parts.push(`under ${agent.profile.max_memory_gb} GB`);
-    if (agent.profile.avoid_high_memory) parts.push("avoid high memory");
-    if (agent.profile.avoid_deep_learning) parts.push("avoid deep learning");
-
-    submitUserQuery(`Recommend integration methods for profile: ${parts.join(", ")}.`);
+    readProfileFromSidebar();
+    executePanelLookup();
   });
 
   updateModeIndicator();

@@ -671,6 +671,29 @@ body {
   margin-bottom: 8px;
 }
 
+.connect-api-cta {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-connect-inline {
+  background: var(--brand);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-connect-inline:hover {
+  background: var(--brand-hover);
+}
+
 @media (max-width: 980px) {
   .workspace {
     grid-template-columns: 1fr;

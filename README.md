@@ -8,7 +8,7 @@
 
 In this Registered Report, we present a comprehensive benchmark to systematically evaluate computational methods for spatial omics data integration across multi-slice and multi-omics settings. By providing a structured comparison across six evaluation dimensions and scenario-specific guidelines, `SOI_Bench` aims to assist researchers in selecting suitable integration methods for spatial omics studies and facilitating reproducible integrative analyses.
 
-> **🌐 Interactive Web Recommendation Agent**: Try the zero-install browser interface at **[https://paul-yph.github.io/SOI_Bench/](https://paul-yph.github.io/SOI_Bench/)** (or open `docs/index.html` locally). Works out-of-the-box without an API key for deterministic benchmark matching, or with your own OpenAI-compatible API key for full conversational LLM synthesis.
+> **🌐 Interactive Web Recommendation Agent**: Try the zero-install browser interface at **[https://paul-yph.github.io/SOI_Bench/](https://paul-yph.github.io/SOI_Bench/)** (or open `docs/index.html` locally). Supports structured benchmark lookup via the Dataset Profile filter panel without an API key, and full conversational LLM Q&A when connected to your own OpenAI-compatible API key.
 
 ![Overview of SOI_Bench](images/overview.png)
 
@@ -194,7 +194,7 @@ We provide both a **zero-install browser web application** (`docs/`) and a **mul
 
 - **Online (GitHub Pages)**: Visit **[https://paul-yph.github.io/SOI_Bench/](https://paul-yph.github.io/SOI_Bench/)**
 - **Local Offline Browser**: Double-click `docs/index.html` directly in any modern web browser (no local server or Python installation required).
-- **Bring Your Own Key (Optional)**: Works immediately without an API key in deterministic benchmark mode, or click **API Key Settings** in the top bar to enter your own OpenAI (or OpenAI-compatible) API key directly in your browser.
+- **Bring Your Own Key (for Natural-Language Q&A)**: Use the right-hand Dataset Profile filter panel without an API key for exact benchmark lookups, or click **API Key Settings** in the top bar to connect your own OpenAI (or OpenAI-compatible) API key for free-text conversation and cross-scenario reasoning.
 
 ### Option B: Local Terminal CLI (`soi_bench_agent/`)
 
