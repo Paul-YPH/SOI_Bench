@@ -95,10 +95,10 @@ The benchmark is built on 33 public source datasets spanning multiple species, t
 | 17 | Human | Bowel | Visium | [Link](https://zenodo.org/records/7760264) | [Link](https://doi.org/10.1038/s41698-023-00488-4) |
 | 18 | Human | Prostate | Visium | [Link](https://data.mendeley.com/datasets/svw96g68dv/1) | [Link](https://doi.org/10.1038/s41586-022-05023-2) |
 | 19 | Human | Pancreas | Visium | [Link](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211895) | [Link](https://doi.org/10.1016/j.crmeth.2022.100340) |
-| 20 | Human | Breast | Visium | [Link](https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Breast_Cancer_Block_A_Section_2/V1_Breast_Cancer_Block_A_Section_2_web_summary.html) | N/A |
+| 20 | Human | Breast | Visium | [Link](https://www.10xgenomics.com/datasets) | N/A |
 | 21 | Mouse | Brain | MERFISH | [Link](https://zenodo.org/records/8316334) | [Link](https://doi.org/10.1038/s41586-021-03705-x) |
 | 22 | Mouse | Embryo | Stereo-seq | [Link](https://db.cngb.org/stomics/mosta/download/) | [Link](https://doi.org/10.1016/j.cell.2022.04.003) |
-| 23 | Mouse | Brain | Visium | [Link](https://figshare.com/collections/Squidpy_a_scalable_framework_for_spatial_single_cell_analysis/5273297/1) | N/A |
+| 23 | Mouse | Brain | Visium | [Link](https://cf.10xgenomics.com/samples/spatial-exp/1.3.0/Visium_Adult_Mouse_Brain/Visium_Adult_Mouse_Brain_web_summary.html) | N/A |
 | 24 | Mouse | Brain | Visium HD | [Link](https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-libraries-of-mouse-brain-he) | N/A |
 | 25 | Mouse | Brain (Olfactory bulb) | Visium | [Link](https://www.10xgenomics.com/datasets/adult-mouse-olfactory-bulb-1-standard-1) | N/A |
 | 26 | Mouse | Brain | MERFISH | [Link](https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html) | [Link](https://doi.org/10.1038/s41586-023-06808-9) |
@@ -106,7 +106,7 @@ The benchmark is built on 33 public source datasets spanning multiple species, t
 | 28 | Mouse | Brain | Visium | [Link](https://genographix.com/home) | [Link](https://doi.org/10.1038/s41592-024-02325-3) |
 | 29 | Mouse | Brain (Olfactory bulb) | Visium | [Link](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153859) | [Link](https://doi.org/10.1093/nar/gkad169) |
 | 30 | Mouse | Brain | Spatial ATAC-RNA-seq | [Link](https://zenodo.org/records/13932144) | [Link](https://doi.org/10.1038/s41586-023-05795-1) |
-| 31 | Mouse | Embryo | MISAR-seq | [Link](https://www.biosino.org/node/project/detail/OEP003285) | [Link](https://doi.org/10.1038/s41592-023-01884-1) |
+| 31 | Mouse | Embryo | MISAR-seq | [Link](https://zenodo.org/records/7480069) | [Link](https://doi.org/10.1038/s41592-023-01884-1) |
 | 32 | Human | Lymph node | Visium (RNA+Protein) | [Link](https://zenodo.org/records/12654113) | [Link](https://doi.org/10.1101/2024.10.02.616189) |
 | 33 | Human | Tonsil | Visium (RNA+Protein) | [Link](https://zenodo.org/records/12654113) | [Link](https://doi.org/10.1101/2024.10.02.616189) |
 
