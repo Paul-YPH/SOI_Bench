@@ -1,6 +1,6 @@
 # SOI_Bench
 
-### Benchmarking integration methods for spatially resolved multi-sample and multi-omics data
+### Charting the Landscape of Spatial Omics Integration: Benchmarking Methods for Multi-Sample and Multi-Omics Data
 
 #### Penghui Yang<sup>†</sup>, Siyu Hou<sup>†</sup>, Hui Wan<sup>†</sup>, Xiang Zhou*
 
